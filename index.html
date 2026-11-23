@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>齿轮齿条转向器设计计算工具 · 广西大学 · 车辆工程专业</title>
+<title>齿轮齿条转向器设计辅助工具（课程设计版）</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -148,15 +148,137 @@ canvas.diag{display:block;width:100%;border-radius:10px;background:#f8fafc}
   .login-btn:hover{background:#1a3a5c;}
   .teacher-btn-hdr{background:rgba(255,255,255,.18);padding:8px 14px;border-radius:6px;
     cursor:pointer;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.3);margin-top:8px;display:inline-block;}
-  /* ═══ EPS SUB-TABS ═══ */
-  .eps-wrap{background:#07090e;border-radius:10px;overflow:hidden;margin-top:4px;}
-  .eps-tabs{display:flex;background:#000;border-bottom:2px solid #1e3a55;overflow-x:auto;scrollbar-width:none;}
-  .eps-tabs::-webkit-scrollbar{display:none;}
-  .eps-tab{padding:11px 14px;cursor:pointer;color:#8ab8d8;border-bottom:3px solid transparent;
-    white-space:nowrap;font-size:14px;font-weight:700;flex-shrink:0;transition:color .2s;}
-  .eps-tab.active{color:#00ddff;border-bottom-color:#00ddff;}
-  .eps-panel{display:none;padding-bottom:24px;}
-  .eps-panel.active{display:block;}
+  /* EPS V6 EMBEDDED STYLES */
+.eps-v6-wrap {
+  --bg:#000; --bg2:#07090e; --panel:#0c1420; --panel2:#101b28;
+  --border:#1e3a55; --accent:#00ddff; --accent2:#ff6a2f;
+  --yellow:#ffc107; --text:#eaf4ff; --text2:#8ab8d8; --green:#00e676;
+}
+.eps-v6-wrap *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+.eps-v6-wrap{color:var(--text);font-family:'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;overflow-x:hidden;}
+.eps-v6-wrap .header {background:#000;border-bottom:2px solid var(--border);padding:13px 16px;display:flex;align-items:center;gap:12px;}
+.eps-v6-wrap .header-icon {width:46px;height:46px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;color:#000;font-weight:900;}
+.eps-v6-wrap .header-title {font-size:1.25rem;font-weight:800;color:#fff;line-height:1.2;}
+.eps-v6-wrap .header-sub {font-size:0.78rem;color:var(--text2);margin-top:3px;}
+.eps-v6-wrap .tabs {display:flex;background:#000;border-bottom:2px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.eps-v6-wrap .tabs::-webkit-scrollbar {display:none;}
+.eps-v6-wrap .tab {padding:13px 16px;cursor:pointer;color:var(--text2);border-bottom:3px solid transparent;white-space:nowrap;font-size:1rem;font-weight:700;flex-shrink:0;transition:color .2s;user-select:none;}
+.eps-v6-wrap .tab.active {color:var(--accent);border-bottom-color:var(--accent);}
+.eps-v6-wrap .tab-panel {display:none;padding-bottom:72px;}
+.eps-v6-wrap .tab-panel.active {display:block;}
+.eps-v6-wrap .card {background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:18px 16px 14px;margin:12px 12px 0;}
+.eps-v6-wrap .card-title {font-size:1.05rem;font-weight:800;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.eps-v6-wrap .card-title::before {content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+.eps-v6-wrap .card-sub {font-size:.88rem;font-weight:700;color:var(--yellow);margin:14px 0 10px;padding-left:8px;border-left:3px solid var(--yellow);}
+.eps-v6-wrap .field {margin-bottom:12px;}
+.eps-v6-wrap .field label {display:block;font-size:.92rem;color:var(--text2);margin-bottom:5px;font-weight:600;line-height:1.3;}
+.eps-v6-wrap .field input[type="number"], .eps-v6-wrap .field input[type="text"] {width:100%;background:var(--panel2);border:1.5px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;font-size:1.05rem;font-family:'Courier New',monospace;font-weight:700;outline:none;-webkit-appearance:none;transition:border-color .2s;}
+.eps-v6-wrap .field input:focus {border-color:var(--accent);background:#0d1e30;}
+.eps-v6-wrap .g2 {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.eps-v6-wrap .g3 {display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.eps-v6-wrap .btn {width:100%;padding:14px;border:none;border-radius:10px;cursor:pointer;font-size:1.05rem;font-weight:800;font-family:inherit;margin-top:8px;transition:all .15s;}
+.eps-v6-wrap .btn-primary {background:var(--accent);color:#000;}
+.eps-v6-wrap .btn-primary:active {transform:scale(.97);background:#33eeff;}
+.eps-v6-wrap .btn-ghost {background:rgba(0,221,255,.1);color:var(--accent);border:1.5px solid rgba(0,221,255,.35);}
+.eps-v6-wrap .results-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 12px 0;}
+.eps-v6-wrap .result-card {background:var(--panel);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;}
+.eps-v6-wrap .result-label {font-size:.82rem;color:var(--text2);margin-bottom:5px;line-height:1.4;}
+.eps-v6-wrap .result-value {font-size:1.75rem;font-weight:800;font-family:monospace;line-height:1;}
+
+/* ===== PLOT WRAP ===== */
+.eps-v6-wrap .plot-wrap {margin:12px 12px 0;background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:14px;}
+.eps-v6-wrap .plot-wrap:last-child {margin-bottom:12px;}
+.eps-v6-wrap .plot-head-row {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;}
+.eps-v6-wrap .plot-heading {font-size:.92rem;color:var(--text2);font-weight:700;flex:1;line-height:1.3;}
+.eps-v6-wrap .plot-canvas {display:block;width:100%;}
+
+/* ===== DOWNLOAD BUTTON ===== */
+.eps-v6-wrap .btn-dl {
+  padding:8px 14px;
+  background:rgba(0,221,255,.1);
+  border:1.5px solid rgba(0,221,255,.4);
+  color:var(--accent);
+  border-radius:8px;
+  font-size:.88rem;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  font-family:inherit;
+  flex-shrink:0;
+  display:flex;align-items:center;gap:5px;
+  transition:background .15s;
+}
+.eps-v6-wrap .btn-dl:active {background:rgba(0,221,255,.25);}
+.eps-v6-wrap .btn-dl-wrap {margin-top:10px;display:flex;justify-content:flex-end;}
+
+/* download toast */
+.eps-v6-wrap .toast {
+  position:fixed;top:80px;left:50%;transform:translateX(-50%);
+  background:#00ddff;color:#000;
+  padding:10px 22px;border-radius:30px;
+  font-size:.95rem;font-weight:800;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;z-index:200;
+}
+.eps-v6-wrap .toast.show {opacity:1;}
+
+.eps-v6-wrap .legend {display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;}
+.eps-v6-wrap .legend-item {display:flex;align-items:center;gap:6px;font-size:.92rem;color:var(--text2);}
+.eps-v6-wrap .legend-line {width:24px;height:4px;border-radius:2px;flex-shrink:0;}
+.eps-v6-wrap .info-box {background:rgba(0,221,255,.05);border:1.5px solid rgba(0,221,255,.22);border-radius:8px;padding:12px 14px;font-size:.9rem;color:var(--text2);line-height:1.75;margin-top:10px;}
+.eps-v6-wrap .info-box b {color:var(--accent);}
+.eps-v6-wrap .info-box .hi {color:var(--yellow);font-weight:800;}
+.eps-v6-wrap .divider {height:1px;background:var(--border);margin:14px 0 10px;}
+.eps-v6-wrap .status-bar {position:static;background:#000;border-top:1.5px solid var(--border);padding:10px 16px;font-size:.88rem;color:var(--text2);display:flex;align-items:center;gap:8px;border-radius:0 0 10px 10px;margin-top:4px;}
+.eps-v6-wrap .status-dot {width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.eps-v6-wrap .status-dot.busy {background:var(--yellow);animation:eps-blink .8s infinite;}
+@keyframes eps-blink{0%,100%{opacity:1}50%{opacity:.3}}
+.eps-v6-wrap .c-mech {color:#cccccc!important;}
+.eps-v6-wrap .c-ol {color:var(--accent2)!important;}
+.eps-v6-wrap .c-pid {color:var(--accent)!important;}
+
+/* ===== CASE 18 STYLES ===== */
+.c18-cw{width:100%;aspect-ratio:4/3;overflow:hidden;background:#050810;
+  border:1px solid var(--border);border-radius:9px;display:block;margin-bottom:10px;}
+.eps-v6-wrap .c18-bc {display:block;width:100%;height:100%;}
+.eps-v6-wrap .c18-inner-tabs {display:flex;background:var(--panel2);border-bottom:1.5px solid var(--border);border-radius:8px 8px 0 0;overflow:hidden;flex-wrap:nowrap;}
+.c18-inner-tab{flex:1;padding:11px 5px;background:none;border:none;color:var(--text2);
+  font-size:.88rem;font-family:inherit;font-weight:700;cursor:pointer;
+  transition:all .2s;border-bottom:3px solid transparent;text-align:center;line-height:1.4;}
+.eps-v6-wrap .c18-inner-tab.active {color:var(--accent);border-bottom-color:var(--accent);background:rgba(0,221,255,.07);}
+.eps-v6-wrap .c18-inner-panel {display:none;padding:14px 14px 6px;}
+.eps-v6-wrap .c18-inner-panel.active {display:block;}
+.eps-v6-wrap .c18-var-grid {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.c18-var-btn{padding:11px 6px;background:var(--panel2);border:1.5px solid var(--border);
+  border-radius:8px;color:var(--text2);font-size:.86rem;font-family:inherit;font-weight:700;
+  cursor:pointer;transition:all .2s;text-align:center;line-height:1.4;}
+.eps-v6-wrap .c18-var-btn.active {border-color:var(--accent);color:var(--accent);background:rgba(0,221,255,.1);}
+.eps-v6-wrap .c18-var-btn b {display:block;font-size:.98rem;}
+.eps-v6-wrap .c18-stab-result {background:var(--panel2);border-radius:9px;padding:14px;margin-top:10px;}
+.c18-rrow{display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:4px;}
+.eps-v6-wrap .c18-rrow:last-child {border-bottom:none;}
+.eps-v6-wrap .c18-rl {color:var(--text2);font-size:.86rem;}
+.eps-v6-wrap .c18-rv {font-family:'Courier New',monospace;font-size:.88rem;color:var(--text);}
+.eps-v6-wrap .c18-rv.ok {color:var(--green);font-weight:800;}
+.eps-v6-wrap .c18-rv.ng {color:#f56565;font-weight:800;}
+.c18-verdict{text-align:center;padding:14px;border-radius:9px;margin-top:10px;
+  font-size:1.15rem;font-weight:900;letter-spacing:2px;}
+.eps-v6-wrap .c18-verdict.stable {background:rgba(0,230,118,.1);border:2px solid var(--green);color:var(--green);}
+.eps-v6-wrap .c18-verdict.unstable {background:rgba(245,101,101,.1);border:2px solid #f56565;color:#f56565;}
+.c18-btn-dl{width:100%;padding:11px;background:rgba(0,221,255,.08);
+  border:1.5px solid rgba(0,221,255,.35);color:var(--accent);
+  font-size:.92rem;font-family:inherit;font-weight:700;cursor:pointer;
+  border-radius:8px;margin-top:8px;transition:background .15s;letter-spacing:1px;}
+.eps-v6-wrap .c18-btn-dl:active {background:rgba(0,221,255,.22);}
+.eps-v6-wrap .c18-hint {font-size:.78rem;color:#4a6888;margin-top:4px;text-align:center;}
+.c18-vals-wrap{background:var(--panel2);border:1.5px solid var(--border);
+  border-radius:8px;padding:12px;margin-bottom:12px;}
+.eps-v6-wrap .c18-vals-wrap h4 {font-size:.88rem;color:var(--yellow);font-weight:700;margin-bottom:10px;}
+.c18-info-tag{display:inline-block;background:rgba(0,221,255,.1);border:1px solid rgba(0,221,255,.3);
+  color:var(--accent);border-radius:4px;padding:1px 7px;font-size:.78rem;margin:2px 2px 2px 0;}
+
   /* ═══ SCORE / REVIEW ═══ */
   .score-banner{background:linear-gradient(135deg,#1a3a5c,#1a5fa8);color:#fff;
     border-radius:10px;padding:24px;margin-bottom:16px;}
@@ -190,7 +312,7 @@ canvas.diag{display:block;width:100%;border-radius:10px;background:#f8fafc}
   .student-item{background:#f8faff;border:1px solid #c0d8f0;border-radius:7px;padding:12px;
     margin-bottom:10px;cursor:pointer;transition:.2s;}
   .student-item:hover{background:#e8eef8;}
-user-select: none
+
 </style>
 </head>
 <body>
@@ -202,7 +324,7 @@ user-select: none
 <div class="login-overlay" id="loginOverlay">
   <div class="login-box">
     <h2>🎓 学生身份验证</h2>
-    <div class="desc">欢迎使用齿轮齿条转向器设计计算工具！<br>请输入您的学号和姓名开始设计，完成后可生成评分报告。</div>
+    <div class="desc">欢迎使用齿轮齿条转向器设计辅助工具（课程设计版）！<br>请输入您的学号和姓名开始设计。完成后系统将自动评分并生成报告。</div>
     <div class="lf">
       <label>学号（10位数字）</label>
       <input type="text" id="stuId" placeholder="请输入10位数字学号" maxlength="10">
@@ -239,8 +361,8 @@ user-select: none
 
 <!-- ══ HEADER ══ -->
 <div class="hdr">
-  <h1>🔧 齿轮齿条转向器设计计算工具</h1>
-  <p>《汽车设计》第6版（闵海涛 王建华）第八章转向系设计 · 广西大学 · 车辆工程专业 · 《汽车设计》 · 课程设计版本</p>
+  <h1>🔧 齿轮齿条转向器设计辅助工具（课程设计版）</h1>
+  <p>广西大学 ·车辆工程专业 ·《汽车设计》课程教学团队</p>
   <span class="tag">离线版</span><span class="tag">8步完整流程</span>
   <span class="tag">EPS仿真内嵌</span><span class="tag">智能评分</span>
   <div id="studentBadgeHdr" style="display:none;margin-top:8px;background:rgba(255,255,255,.2);display:inline-block;padding:6px 14px;border-radius:6px;font-size:13px;">
@@ -274,6 +396,8 @@ user-select: none
     <div class="card-h"><span class="icon-n">①</span>整车 & 转向系设计参数</div>
 
     <div class="grp">▍ 整车基本参数</div>
+    <button type="button" class="btn" onclick="loadChapter1Steering()">填写第1章轻型货车基本数据</button>
+    <div class="pd">填写3500 kg、前轴34%、轴距2800 mm、前轮距1460 mm、转向盘420 mm。内前轮35°按主销间距换算后轴中点转弯半径，轮胎充气压力和齿轮、蜗杆尺寸由学生选定。</div>
     <div class="pr">
       <div class="pl"><span class="pname">汽车满载总质量 m<sub>a</sub></span>
         <span class="pval"><span id="v_ma">2145</span><span class="punit">kg</span></span></div>
@@ -305,23 +429,16 @@ user-select: none
       <div class="pd">标准系列 380~550 mm；货车 450~550 mm</div>
     </div>
     <div class="pr">
-      <div class="pl"><span class="pname">转向器角传动比 i<sub>w</sub></span>
+      <div class="pl"><span class="pname">转向系总角传动比 i<sub>w</sub></span>
         <span class="pval"><span id="v_iw">23</span></span></div>
       <input type="number" id="s_iw" step="0.5" value="23" oninput="sp('iw',this.value)">
-      <div class="pd">乘用车 14~20；商用车 23~32</div>
+      <div class="pd">输入方向盘转角／等效前轮转角，可由转向梯形在中间位置的位移增益核定。</div>
     </div>
     <div class="pr">
       <div class="pl"><span class="pname">转向器正效率 η<sub>p</sub></span>
         <span class="pval"><span id="v_eta_p">0.90</span></span></div>
       <input type="number" id="s_eta_p" step="0.01" value="0.90" oninput="sp('eta_p',this.value)">
     </div>
-    <div class="pr">
-      <div class="pl"><span class="pname">节叉臂长比 L₂/L₁</span>
-        <span class="pval"><span id="v_L2L1">1.00</span></span></div>
-      <input type="number" id="s_L2L1" step="0.01" value="1.0" oninput="sp('L2L1',this.value)">
-      <div class="pd">转向节臂长/摇臂长比值，近似取 1</div>
-    </div>
-
     <div class="grp">▍ 转向几何参数</div>
     <div class="pr">
       <div class="pl"><span class="pname">主销偏移距 a</span>
@@ -340,10 +457,10 @@ user-select: none
       <input type="number" id="s_B_track" step="10" value="1430" oninput="sp('B_track',this.value)">
     </div>
     <div class="pr">
-      <div class="pl"><span class="pname">最小转弯半径 R<sub>min</sub></span>
+      <div class="pl"><span class="pname">后轴中点几何转弯半径 R<sub>min</sub></span>
         <span class="pval"><span id="v_Rmin">6400</span><span class="punit">mm</span></span></div>
       <input type="number" id="s_Rmin" step="50" value="6400" oninput="sp('Rmin',this.value)">
-      <div class="pd">建议取轴距的 2.0~2.5 倍</div>
+      <div class="pd">本栏以低速几何转向时的后轴中点为口径。第1章外前轮中心轮迹直径需换算。</div>
     </div>
   </div>
 
@@ -805,176 +922,426 @@ user-select: none
      STEP 6: 汇总 & 图示
 ══════════════════════════════════ -->
 
-<!-- ══════════════════════════════════
-     STEP 6: EPS 电动助力转向仿真（内嵌）
-══════════════════════════════════ -->
+<!-- ==============================
+     STEP 6: EPS v6
+============================== -->
 <div class="step-content" id="step6">
   <div class="card" style="margin-bottom:15px">
-    <div class="card-h"><span class="icon-n">⑦</span>EPS 电动助力转向仿真（内嵌）</div>
-    <div class="alert info">本模块内嵌 EPS 仿真工具，参数自动引用上方设计结果。先确认系统参数，再切换子标签页运行仿真。</div>
+    <div class="card-h"><span class="icon-n">⑧</span>EPS 电动助力转向仿真（内嵌 v6）</div>
+    <div class="alert info">内嵌仿真引用当前的总角传动比、整车轴荷布置、小齿轮半径和蜗轮蜗杆参数。整轴侧偏刚度、横摆惯量和电机特性请用试验值或教学估计补齐。</div>
+    <div><button type="button" class="btn btn-ghost" onclick="fillEmbeddedTruck()">填写第1章轻卡的教学补充量</button></div>
   </div>
-  <div class="eps-wrap">
-    <div class="eps-tabs">
-      <div class="eps-tab active" onclick="epsTab(0)">⚙ 系统参数</div>
-      <div class="eps-tab" onclick="epsTab(1)">📈 助力曲线</div>
-      <div class="eps-tab" onclick="epsTab(2)">🚗 横摆角速度</div>
-      <div class="eps-tab" onclick="epsTab(3)">🎛 PID调参</div>
-      <div class="eps-tab" onclick="epsTab(4)">↩ 回正控制</div>
-      <div class="eps-tab" onclick="epsTab(5)">📊 差异对比</div>
+  <div class="eps-v6-wrap">
+<div class="tabs">
+  <div class="tab active" onclick="epsV6SwitchTab(0)">⚙ 系统参数</div>
+  <div class="tab" onclick="epsV6SwitchTab(1)">📈 助力曲线</div>
+  <div class="tab" onclick="epsV6SwitchTab(2)">🚗 横摆角速度</div>
+  <div class="tab" onclick="epsV6SwitchTab(3)">🎛 PID调参</div>
+  <div class="tab" onclick="epsV6SwitchTab(4)">↩ 回正控制</div>
+  <div class="tab" onclick="epsV6SwitchTab(5)">📊 差异对比</div>
+  <div class="tab" onclick="epsV6SwitchTab(6)">📐频域敏感性分析</div>
+</div>
+
+<!-- ============ TAB 0: SYSTEM PARAMETERS ============ -->
+<div class="tab-panel active" id="panel-0">
+  <div class="card">
+    <div class="card-title">转向系统参数（可自定义，改后点击应用）</div>
+    <div class="card-sub">方向盘与转向管柱</div>
+    <div class="g2">
+      <div class="field"><label>Js 转向盘惯量 (kg·m²)</label><input type="number" id="p_Js" value="0.01" step="0.001" min="0.001"></div>
+      <div class="field"><label>Bs 管柱阻尼 (N·m·s/rad)</label><input type="number" id="p_Bs" value="0.01" step="0.001" min="0"></div>
+      <div class="field"><label>Ks 转向轴刚度 (N·m/rad)</label><input type="number" id="p_Ks" value="180" step="1" min="1"></div>
+      <div class="field"><label>i<sub>s</sub> 转向系总角传动比（手轮／等效前轮） <span style="font-size:11px;color:#00e676">← ①转向系参数 自动引用</span></label><input type="number" id="p_iw" value="23" step="0.1" readonly style="background:#0d2040;border-color:#1e5a80;cursor:default;"></div>
     </div>
-    <!-- EPS Panel 0: System Params -->
-    <div class="eps-panel active" id="eps-p0" style="padding:16px">
-      <div class="card">
-        <div class="card-h"><span class="icon-n">⚙</span>转向系统参数（可自定义）</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div><div class="grp">▍ 方向盘与管柱</div>
-            <div class="pr"><div class="pl"><span class="pname">Js 转向盘惯量 (kg·m²)</span></div><input type="number" id="e_Js" value="0.01" step="0.001"></div>
-            <div class="pr"><div class="pl"><span class="pname">Bs 管柱阻尼 (N·m·s/rad)</span></div><input type="number" id="e_Bs" value="0.01" step="0.001"></div>
-            <div class="pr"><div class="pl"><span class="pname">Ks 转向轴刚度 (N·m/rad)</span></div><input type="number" id="e_Ks" value="180" step="1"></div>
-            <div class="pr"><div class="pl"><span class="pname">iw 转向器传动比 <span style="font-size:11px;color:#1a7a3c;font-weight:700">← ①转向系参数</span></span></div><input type="number" id="e_iw" value="23" step="0.1" readonly style="background:#eef5ff;color:#1a5fa8;font-weight:700;cursor:default;border-color:#a0c8f0;"><div style="font-size:11px;color:#1a7a3c;margin-top:3px">🔗 自动引用主工具计算值，无需手动输入</div></div>
-            <div class="grp">▍ 齿轮轴侧</div>
-            <div class="pr"><div class="pl"><span class="pname">Jc 折算惯量 (kg·m²)</span></div><input type="number" id="e_Jc" value="0.08" step="0.001"></div>
-            <div class="pr"><div class="pl"><span class="pname">Bc 齿条阻尼 (N·m·s/rad)</span></div><input type="number" id="e_Bc" value="0.35" step="0.01"></div>
-            <div class="pr"><div class="pl"><span class="pname">Kc 等效刚度 (N·m/rad)</span></div><input type="number" id="e_Kc" value="2.3" step="0.1"></div>
-            <div class="pr"><div class="pl"><span class="pname">rp 小齿轮分度圆半径 (m) <span style="font-size:11px;color:#1a7a3c;font-weight:700">← ②齿轮几何</span></span></div><input type="number" id="e_rp" value="0.009" step="0.001" readonly style="background:#eef5ff;color:#1a5fa8;font-weight:700;cursor:default;border-color:#a0c8f0;"><div style="font-size:11px;color:#1a7a3c;margin-top:3px">🔗 自动引用主工具计算值，无需手动输入</div></div>
-          </div>
-          <div><div class="grp">▍ 助力电机</div>
-            <div class="pr"><div class="pl"><span class="pname">im 电机传动比 <span style="font-size:11px;color:#1a7a3c;font-weight:700">← ⑥助力减速机构</span></span></div><input type="number" id="e_im" value="18" step="0.1" readonly style="background:#eef5ff;color:#1a5fa8;font-weight:700;cursor:default;border-color:#a0c8f0;"><div style="font-size:11px;color:#1a7a3c;margin-top:3px">🔗 自动引用主工具计算值，无需手动输入</div></div>
-            <div class="pr"><div class="pl"><span class="pname">Jm 电机惯量 (kg·m²)</span></div><input type="number" id="e_Jm" value="0.0001" step="0.00001"></div>
-            <div class="pr"><div class="pl"><span class="pname">Kt 转矩常数 (N·m/A)</span></div><input type="number" id="e_Kt" value="0.046" step="0.001"></div>
-            <div class="pr"><div class="pl"><span class="pname">Bm 电机阻尼</span></div><input type="number" id="e_Bm" value="0.0007" step="0.0001"></div>
-            <div class="pr"><div class="pl"><span class="pname">Kb 反电动势常数</span></div><input type="number" id="e_Kb" value="0.01" step="0.001"></div>
-            <div class="pr"><div class="pl"><span class="pname">R 电机电阻 (Ω)</span></div><input type="number" id="e_R" value="0.1" step="0.01"></div>
-            <div class="pr"><div class="pl"><span class="pname">L 电机电感 (H)</span></div><input type="number" id="e_L" value="0.001" step="0.0001"></div>
-            <div class="grp">▍ 整车</div>
-            <div class="pr"><div class="pl"><span class="pname">m 整车质量 (kg) <span style="font-size:11px;color:#1a7a3c;font-weight:700">← ①整车参数</span></span></div><input type="number" id="e_m" value="2145" step="10" readonly style="background:#eef5ff;color:#1a5fa8;font-weight:700;cursor:default;border-color:#a0c8f0;"><div style="font-size:11px;color:#1a7a3c;margin-top:3px">🔗 自动引用主工具计算值，无需手动输入</div></div>
-            <div class="pr"><div class="pl"><span class="pname">Iz 绕Z轴转动惯量 (kg·m²)</span></div><input type="number" id="e_Iz" value="4050" step="10"></div>
-            <div class="pr"><div class="pl"><span class="pname">a 质心到前轴 (m)</span></div><input type="number" id="e_a" value="1.288" step="0.01"></div>
-            <div class="pr"><div class="pl"><span class="pname">b 质心到后轴 (m)</span></div><input type="number" id="e_b" value="1.512" step="0.01"></div>
-            <div class="pr"><div class="pl"><span class="pname">k1 前轮侧偏刚度 (N/rad)</span></div><input type="number" id="e_k1" value="-35000" step="100"></div>
-            <div class="pr"><div class="pl"><span class="pname">k2 后轮侧偏刚度 (N/rad)</span></div><input type="number" id="e_k2" value="-38310" step="100"></div>
-          </div>
+    <div class="card-sub">转向机构（齿轮轴侧）</div>
+    <div class="g2">
+      <div class="field"><label>Jc 折算到齿轮轴惯量 (kg·m²)</label><input type="number" id="p_Jc" value="0.08" step="0.001" min="0.001"></div>
+      <div class="field"><label>Bc 齿条阻尼 (N·m·s/rad)</label><input type="number" id="p_Bc" value="0.35" step="0.01" min="0"></div>
+      <div class="field"><label>Kc 等效刚度到齿轮轴 (N·m/rad)</label><input type="number" id="p_Kc" value="2.3" step="0.1" min="0"></div>
+      <div class="field"><label>前轮等效回正拖距 d (m)</label><input type="number" id="p_trail" value=".04" step=".005" min="0"></div>
+      <div class="field"><label>rp 小齿轮半径 (m) <span style="font-size:11px;color:#00e676">← ②齿轮几何 自动引用</span></label><input type="number" id="p_rp" value="0.009" step="0.001" readonly style="background:#0d2040;border-color:#1e5a80;cursor:default;"></div>
+    </div>
+    <div class="card-sub">助力电机</div>
+    <div class="g2">
+      <div class="field"><label>im 电机传动比 <span style="font-size:11px;color:#00e676">← ⑥助力减速机构 自动引用</span></label><input type="number" id="p_im" value="18" step="0.1" readonly style="background:#0d2040;border-color:#1e5a80;cursor:default;"></div>
+      <div class="field"><label>η 蜗轮蜗杆正效率</label><input type="number" id="p_eta" value=".75" step=".01" min=".01" readonly></div>
+      <div class="field"><label>Jm 电机转动惯量 (kg·m²)</label><input type="number" id="p_Jm" value="0.0001" step="0.00001" min="0"></div>
+      <div class="field"><label>Kt 电机转矩常数 (N·m/A)</label><input type="number" id="p_Kt" value="0.046" step="0.001" min="0.001"></div>
+      <div class="field"><label>Bm 电机阻尼 (N·m·s/rad)</label><input type="number" id="p_Bm" value="0.0007" step="0.0001" min="0"></div>
+      <div class="field"><label>Kb 反电动势常数 (V·s/rad)</label><input type="number" id="p_Kb" value="0.01" step="0.001" min="0"></div>
+      <div class="field"><label>R 电机电阻 (Ω)</label><input type="number" id="p_R" value="0.1" step="0.01" min="0.001"></div>
+      <div class="field"><label>L 电机电感 (H)</label><input type="number" id="p_L" value="0.001" step="0.0001" min="0.0001"></div>
+      <div class="field"><label>电机电流上限 I<sub>max</sub> (A)</label><input type="number" id="p_Imax" value="30" step="1" min="1"></div>
+      <div class="field"><label>供电电压上限 U<sub>s</sub> (V)</label><input type="number" id="p_Us" value="12" step=".1" min="1"></div>
+    </div>
+    <div class="card-sub">整车参数（二自由度模型）</div>
+    <div class="g2">
+      <div class="field"><label>m 整车质量 (kg) <span style="font-size:11px;color:#00e676">← ①整车参数 自动引用</span></label><input type="number" id="p_m" value="2145" step="10" readonly style="background:#0d2040;border-color:#1e5a80;cursor:default;"></div>
+      <div class="field"><label>Iz 绕Z轴转动惯量 (kg·m²)</label><input type="number" id="p_Iz" value="4050" step="10" min="100"></div>
+      <div class="field"><label>a 质心到前轴距离 (m)</label><input type="number" id="p_a" value="1.288" step="0.01" min="0.5"></div>
+      <div class="field"><label>b 质心到后轴距离 (m)</label><input type="number" id="p_b" value="1.512" step="0.01" min="0.5"></div>
+      <div class="field"><label>k1 前整轴侧偏刚度 (N/rad，负值）</label><input type="number" id="p_k1" value="-35000" step="100"></div>
+      <div class="field"><label>k2 后整轴侧偏刚度 (N/rad，负值）</label><input type="number" id="p_k2" value="-38310" step="100"></div>
+    </div>
+    <button class="btn btn-primary" onclick="epsV6Apply()">✔ 应用参数 — 更新所有仿真</button>
+    <button class="btn btn-ghost"   onclick="epsV6Reset()">↺ 恢复论文默认参数</button>
+    <div class="info-box" style="margin-top:12px">
+      <b>参数来源：</b>参考东风E70。<br>
+      修改后请点击"<b>应用参数</b>"，再切换其他标签页运行仿真并下载图片。
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 1: ASSIST CURVES ============ -->
+<div class="tab-panel" id="panel-1">
+  <div class="card">
+    <div class="card-title">助力特性曲线参数</div>
+    <div class="g2">
+      <div class="field"><label>转矩最小值 (N·m)</label><input type="number" id="t1_tmin" value="0" step="0.5" min="0"></div>
+      <div class="field"><label>转矩最大值 (N·m)</label><input type="number" id="t1_tmax" value="8" step="0.5" min="1"></div>
+    </div>
+    <div class="field"><label>对比车速列表 km/h（逗号分隔）</label>
+      <input type="text" id="t1_speeds" value="10, 35, 60, 100" style="font-family:inherit;font-weight:600;">
+    </div>
+    <button class="btn btn-primary" onclick="runTab1()">▶ 绘制助力特性曲线</button>
+    <div class="info-box">低速大转矩→大电流；高速小转矩→小电流；传感器扭矩幅值不超过0.5 N·m时不助力，5 N·m达到当前车速的电流平台，120 km/h起按本教学标定关闭助力。正负输入的助力方向相反。</div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">目标助力电流 I (A)  vs  方向盘转矩 (N·m)</span>
+      <button class="btn-dl" onclick="dlChart('canvas1a','助力特性曲线_电流vs转矩')">📥 下载</button>
+    </div>
+    <canvas id="canvas1a" class="plot-canvas"></canvas>
+    <div class="legend" id="legend1a"></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">助力电流热力图（横轴=转矩，纵轴=车速）</span>
+      <button class="btn-dl" onclick="dlHeatmap('canvas1b','助力电流热力图')">📥 下载</button>
+    </div>
+    <canvas id="canvas1b" class="plot-canvas"></canvas>
+  </div>
+</div>
+
+<!-- ============ TAB 2: YAW RATE ============ -->
+<div class="tab-panel" id="panel-2">
+  <div class="card">
+    <div class="card-title">仿真条件</div>
+    <div class="g2">
+      <div class="field"><label>车速 v (km/h)</label><input type="number" id="t2_v" value="35" step="5" min="1"></div>
+      <div class="field"><label>驾驶员输入转矩 Td (N·m)</label><input type="number" id="t2_Td" value="3" step="0.5" min="-50" max="50"></div>
+    </div>
+    <div class="card-sub">PID 控制参数</div>
+    <div class="g3">
+      <div class="field"><label>Kp</label><input type="number" id="t2_Kp" value="2" step="0.1" min="0"></div>
+      <div class="field"><label>Ki</label><input type="number" id="t2_Ki" value="1.5" step="0.1" min="0"></div>
+      <div class="field"><label>Kd</label><input type="number" id="t2_Kd" value="0" step="0.1" min="0"></div>
+    </div>
+    <div class="field"><label>仿真时长 T (s)</label><input type="number" id="t2_T" value="8" step="1" min="2" max="30"></div>
+    <button class="btn btn-primary" onclick="runTab2()">▶ 运行仿真对比</button>
+    <button class="btn btn-ghost"   onclick="resetTab2()">↺ 恢复推荐参数</button>
+  </div>
+  <div class="results-grid">
+    <div class="result-card"><div class="result-label">无助力 稳定时间</div><div class="result-value c-mech" id="r2_mt">—</div></div>
+    <div class="result-card"><div class="result-label">无助力 超调量</div>  <div class="result-value c-mech" id="r2_mo">—</div></div>
+    <div class="result-card"><div class="result-label">理想电流跟踪 稳定时间</div><div class="result-value c-ol"   id="r2_ot">—</div></div>
+    <div class="result-card"><div class="result-label">理想电流跟踪 超调量</div>  <div class="result-value c-ol"   id="r2_oo">—</div></div>
+    <div class="result-card"><div class="result-label">PID-EPS 稳定时间</div><div class="result-value c-pid"  id="r2_pt">—</div></div>
+    <div class="result-card"><div class="result-label">PID-EPS 超调量</div>  <div class="result-value c-pid"  id="r2_po">—</div></div>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">横摆角速度响应曲线 ωz (rad/s)</span>
+      <button class="btn-dl" onclick="dlChart('canvas2a','横摆角速度响应曲线对比')">📥 下载</button>
+    </div>
+    <canvas id="canvas2a" class="plot-canvas"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-line" style="background:#888"></div><span>机械式</span></div>
+      <div class="legend-item"><div class="legend-line" style="background:var(--accent2)"></div><span style="color:var(--accent2)">EPS 理想电流跟踪</span></div>
+      <div class="legend-item"><div class="legend-line" style="background:var(--accent)"></div><span style="color:var(--accent)">PID控制</span></div>
+    </div>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">电机助力电流 I (A)</span>
+      <button class="btn-dl" onclick="dlChart('canvas2b','电机助力电流响应曲线')">📥 下载</button>
+    </div>
+    <canvas id="canvas2b" class="plot-canvas"></canvas>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row"><span class="plot-heading">齿条位移 xᵣ (mm)</span>
+      <button class="btn-dl" onclick="dlChart('canvas2c','齿条位移响应')">下载</button></div>
+    <canvas id="canvas2c" class="plot-canvas"></canvas>
+    <div id="eps-dynamic-note" class="info-box" role="status"></div>
+  </div>
+</div>
+
+<!-- ============ TAB 3: PID TUNING ============ -->
+<div class="tab-panel" id="panel-3">
+  <div class="card">
+    <div class="card-title">参数调参条件</div>
+    <div class="g2">
+      <div class="field"><label>车速 v (km/h)</label><input type="number" id="t3_v" value="35" step="5" min="1"></div>
+      <div class="field"><label>驾驶员转矩 Td (N·m)</label><input type="number" id="t3_Td" value="3" step="0.5" min="-50" max="50"></div>
+    </div>
+    <div class="field"><label>仿真时长 T (s)</label><input type="number" id="t3_T" value="8" step="1" min="2" max="30"></div>
+    <div class="field"><label>Kp 对比列表（Ki=Kd=0，逗号分隔）</label>
+      <input type="text" id="t3_kplist" value="0.1, 0.5, 1, 2, 5, 10" style="font-family:inherit;font-weight:600;">
+    </div>
+    <div class="field"><label>Ki 对比列表（Kp=2, Kd=0，逗号分隔）</label>
+      <input type="text" id="t3_kilist" value="0, 0.5, 1, 1.5, 2, 3" style="font-family:inherit;font-weight:600;">
+    </div>
+    <button class="btn btn-primary" onclick="runTab3()">▶ 运行调参分析</button>
+    <div class="info-box"><span class="hi">推荐（35km/h）：Kp=2, Ki=1.5, Kd=0 → 稳定时间≈1.4s，超调量可忽略</span></div>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">Kp 对横摆角速度的影响（Ki=Kd=0）</span>
+      <button class="btn-dl" onclick="dlChart('canvas3a','Kp参数调参_横摆角速度')">📥 下载</button>
+    </div>
+    <canvas id="canvas3a" class="plot-canvas"></canvas>
+    <div class="legend" id="legend3a"></div>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">Ki 对横摆角速度的影响（Kp=2, Kd=0）</span>
+      <button class="btn-dl" onclick="dlChart('canvas3b','Ki参数调参_横摆角速度')">📥 下载</button>
+    </div>
+    <canvas id="canvas3b" class="plot-canvas"></canvas>
+    <div class="legend" id="legend3b"></div>
+  </div>
+</div>
+
+<!-- ============ TAB 4: RETURN CONTROL ============ -->
+<div class="tab-panel" id="panel-4">
+  <div class="card">
+    <div class="card-title">回正仿真条件</div>
+    <div class="g2">
+      <div class="field"><label>车速 v (km/h)</label><input type="number" id="t4_v" value="30" step="5" min="1"></div>
+      <div class="field"><label>初始方向盘转角 (°)</label><input type="number" id="t4_th0" value="90" step="5" min="10" max="360"></div>
+    </div>
+    <div class="field"><label>仿真时长 T (s)</label><input type="number" id="t4_T" value="5" step="1" min="1" max="20"></div>
+    <div class="g2">
+      <div class="field"><label>Kp_r 比例增益</label><input type="number" id="t4_Kpr" value="5" step="0.5" min="0"></div>
+      <div class="field"><label>Kd_r 微分增益</label><input type="number" id="t4_Kdr" value="0.5" step="0.1" min="0"></div>
+    </div>
+    <div class="field"><label>Kp_r 对比列表（逗号分隔，Kd_r固定）</label>
+      <input type="text" id="t4_kprlist" value="1, 3, 5, 10, 20" style="font-family:inherit;font-weight:600;">
+    </div>
+    <button class="btn btn-primary" onclick="runTab4()">▶ 运行回正仿真</button>
+    <div class="info-box">驾驶员松开方向盘(Td=0)后，EPS-PD控制器主动输出回正电压。</div>
+  </div>
+  <div class="results-grid" style="margin-top:12px">
+    <div class="result-card"><div class="result-label">被动回正时间（进入并保持±5°）</div><div class="result-value c-mech" id="r4_mt">—</div></div>
+    <div class="result-card"><div class="result-label">EPS回正时间（进入并保持±5°）</div>  <div class="result-value c-pid"  id="r4_et">—</div></div>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">方向盘回正曲线 θs (°)</span>
+      <button class="btn-dl" onclick="dlChart('canvas4a','回正控制_方向盘转角响应')">📥 下载</button>
+    </div>
+    <canvas id="canvas4a" class="plot-canvas"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-line" style="background:#888"></div><span>机械式</span></div>
+      <div class="legend-item"><div class="legend-line" style="background:var(--accent)"></div><span style="color:var(--accent)">EPS回正(PD)</span></div>
+    </div>
+  </div>
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">不同 Kp_r 对回正的影响</span>
+      <button class="btn-dl" onclick="dlChart('canvas4b','Kp_r参数对回正特性的影响')">📥 下载</button>
+    </div>
+    <canvas id="canvas4b" class="plot-canvas"></canvas>
+    <div class="legend" id="legend4b"></div>
+  </div>
+</div>
+
+<!-- ============ TAB 5: DIFFERENCE ANALYSIS ============ -->
+<div class="tab-panel" id="panel-5">
+  <div class="card">
+    <div class="card-title">仿真曲线 vs 教学对照曲线对比</div>
+    <div class="card-sub">选择对比车速（与"助力曲线"页速度列表同步）</div>
+    <div id="t5_btn_row" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px;"></div>
+    <div class="info-box" style="margin-top:10px">两条均为教学标定曲线。对照曲线设 60 A 上限、1 N·m 起助和 5 N·m 饱和，用于比较死区、饱和值与车速衰减。</div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading" id="t5_heading">助力电流对比（10 km/h）</span>
+      <button class="btn-dl" onclick="dlChart('canvas5a','助力曲线差异对比')">📥 下载</button>
+    </div>
+    <canvas id="canvas5a" class="plot-canvas"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-line" style="background:#00ddff"></div><span style="color:#00ddff">本仿真（按系统参数限流）</span></div>
+      <div class="legend-item"><div class="legend-line" style="background:#ff6a2f"></div><span style="color:#ff6a2f">教学对照（I_MAX=60 A）</span></div>
+    </div>
+  </div>
+
+  <div class="results-grid" style="margin-top:4px;">
+    <div class="result-card"><div class="result-label">仿真 最大电流</div><div class="result-value c-pid" id="r5_smax">—</div></div>
+    <div class="result-card"><div class="result-label">教学对照 最大电流</div><div class="result-value c-ol"  id="r5_rmax">—</div></div>
+    <div class="result-card"><div class="result-label">仿真 @ 3 N·m</div><div class="result-value c-pid" id="r5_s3">—</div></div>
+    <div class="result-card"><div class="result-label">教学对照 @ 3 N·m</div><div class="result-value c-ol"  id="r5_r3">—</div></div>
+    <div class="result-card"><div class="result-label">幅值比（仿真/对照）</div><div class="result-value" id="r5_ratio">—</div></div>
+    <div class="result-card"><div class="result-label">死区差异</div><div class="result-value c-mech" id="r5_dz">0.5 N·m</div></div>
+  </div>
+
+  <div class="plot-wrap">
+    <div class="plot-head-row">
+      <span class="plot-heading">全车速域电流差值（对照−仿真，转矩=5 N·m处）</span>
+      <button class="btn-dl" onclick="dlChart('canvas5b','全车速域电流差值')">📥 下载</button>
+    </div>
+    <canvas id="canvas5b" class="plot-canvas"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-line" style="background:#ffc107"></div><span style="color:#ffc107">差值 ΔI = I对照 − I仿真（A）</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0;">
+    <div class="card-title">对照时观察的参数</div>
+    <div class="info-box">电流上限提高后，在同一电机、减速比与效率下可增大助力力矩。死区主要改变小输入时的反馈。实际电流和控制器取值取决于电机试验、供电、温升及车辆设计约束。</div>
+  </div>
+</div>
+
+
+<!-- ============ TAB 6: CASE 18 ============ -->
+<div class="tab-panel" id="panel-6">
+  <div class="card">
+    <div class="card-title">转向路感 · 灵敏度 · 操纵稳定性</div>
+    <div class="info-box">按当前整轴侧偏刚度线性化，助力取 I＝K·T_s。频域专用的刚度、阻尼、惯量、拖距可用于单变量对比。劳斯判据对应本页四阶模型。</div>
+    <div class="info-box">
+      <b>以下参数自动引用「⚙ 系统参数」页的设定，无需重复输入：</b><br>
+      <span class="c18-info-tag">m 整车质量</span>
+      <span class="c18-info-tag">Iz 转动惯量</span>
+      <span class="c18-info-tag">a/b 轴距</span>
+      <span class="c18-info-tag">k1 / k2 前后整轴总侧偏刚度</span>
+      <span class="c18-info-tag">iw 转向比→G2</span>
+      <span class="c18-info-tag">im 电机传动比→G1</span>
+      <span class="c18-info-tag">Jm 电机惯量</span>
+      <span class="c18-info-tag">Bm 电机阻尼</span>
+      <span class="c18-info-tag">Kt 转矩常数→Ka</span>
+    </div>
+    <div class="card-sub">专属参数</div>
+    <div class="g2">
+      <div class="field"><label>传感器/扭杆刚度 Ks (N·m/rad)</label><input type="number" id="c18_Ks" value="93.4" step="0.1" min="0.1"></div>
+      <div class="field"><label>前轮拖距 d (m)</label><input type="number" id="c18_d" value="0.11" step="0.01" min="0"></div>
+      <div class="field"><label>助力增益系数 K</label><input type="number" id="c18_K" value="10" step="0.5" min="0"></div>
+      <div class="field"><label>折算总惯性矩 Jr (kg·m²)</label><input type="number" id="c18_Jr" value="0.09" step="0.001" min="0"></div>
+      <div class="field"><label>折算阻尼系数 Br (N·m·s/rad)</label><input type="number" id="c18_Br" value="0.27" step="0.01" min="0"></div>
+      <div class="field"><label>分析用车速 V (m/s)</label><input type="number" id="c18_V" value="10" step="0.5" min="0.5"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0;padding:0;overflow:hidden;">
+    <div class="c18-inner-tabs" id="c18TabBar">
+      <button class="c18-inner-tab active" onclick="switchC18Tab('c18p2',this)">任务一<br>转向路感</button>
+      <button class="c18-inner-tab" onclick="switchC18Tab('c18p3',this)">任务二<br>转向灵敏度</button>
+      <button class="c18-inner-tab" onclick="switchC18Tab('c18p4',this)">任务三<br>操纵稳定性</button>
+    </div>
+
+    <!-- 任务一: 路感 -->
+    <div id="c18p2" class="c18-inner-panel active">
+      <div class="info-box" style="margin-bottom:12px;">转向路感定义为路面载荷到驾驶员手力的传递特性，由 E(jω) 计算，以波德图展示。</div>
+      <div style="font-size:.88rem;color:var(--text2);margin-bottom:9px;font-weight:700;">▶ 选择变化参数：</div>
+      <div class="c18-var-grid" id="c18sg2">
+        <button class="c18-var-btn active" onclick="selC18Sub('t2',0,this)">助力传动比<br><b>G1 (im)</b></button>
+        <button class="c18-var-btn" onclick="selC18Sub('t2',1,this)">电机惯量<br><b>Jm</b></button>
+        <button class="c18-var-btn" onclick="selC18Sub('t2',2,this)">传感器刚度<br><b>Ks</b></button>
+        <button class="c18-var-btn" onclick="selC18Sub('t2',3,this)">助力增益<br><b>K</b></button>
+      </div>
+      <div class="c18-vals-wrap">
+        <h4 id="c18vt2">设置 G1 的三条曲线取值：</h4>
+        <div class="g3">
+          <div class="field"><label>曲线①</label><input id="c18v2_1" value="15" type="number"></div>
+          <div class="field"><label>曲线②</label><input id="c18v2_2" value="25" type="number"></div>
+          <div class="field"><label>曲线③</label><input id="c18v2_3" value="35" type="number"></div>
         </div>
-        <button class="btn btn-primary" onclick="epsApply()" style="margin-top:12px">✔ 应用参数 — 更新所有仿真</button>
-        <div class="alert info" style="margin-top:10px"><span style="color:#1a7a3c;font-weight:700">🔗 蓝色字段已自动引用主工具计算值</span>（转向器传动比 iw、电机传动比 im、整车质量 m、小齿轮半径 rp），切换到本步骤时自动同步，其余参数可手动调整后点击"应用参数"。</div>
       </div>
+      <button class="btn btn-primary" onclick="doC18T2()">▶ 计 算 绘 图</button>
+      <div class="c18-cw" id="c18cw2"><canvas class="c18-bc" id="c18cv2"></canvas></div>
+      <button class="c18-btn-dl" onclick="dlC18Plot('t2')">⬇ 下载波德图（白底 PNG）</button>
+      <p class="c18-hint">下载尺寸 1600×1200 px，可直接插入 Word</p>
     </div>
-    <!-- EPS Panel 1: Assist Curves -->
-    <div class="eps-panel" id="eps-p1" style="padding:16px">
-      <div class="card">
-        <div class="card-h"><span class="icon-n">📈</span>助力特性曲线参数</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="pr"><div class="pl"><span class="pname">转矩最小值 (N·m)</span></div><input type="number" id="e_t1_tmin" value="0" step="0.5"></div>
-          <div class="pr"><div class="pl"><span class="pname">转矩最大值 (N·m)</span></div><input type="number" id="e_t1_tmax" value="8" step="0.5"></div>
+
+    <!-- 任务二： 灵敏度 -->
+    <div id="c18p3" class="c18-inner-panel">
+      <div class="info-box" style="margin-bottom:12px;">转向灵敏度为横摆角速度与转向盘转角的传递函数，由 r/θh(jω) 计算，以波德图展示。</div>
+      <div style="font-size:.88rem;color:var(--text2);margin-bottom:9px;font-weight:700;">▶ 选择变化参数：</div>
+      <div class="c18-var-grid" id="c18sg3">
+        <button class="c18-var-btn active" onclick="selC18Sub('t3',0,this)">助力传动比<br><b>G1 (im)</b></button>
+        <button class="c18-var-btn" onclick="selC18Sub('t3',1,this)">电机惯量<br><b>Jm</b></button>
+        <button class="c18-var-btn" onclick="selC18Sub('t3',2,this)">传感器刚度<br><b>Ks</b></button>
+        <button class="c18-var-btn" onclick="selC18Sub('t3',3,this)">助力增益<br><b>K</b></button>
+      </div>
+      <div class="c18-vals-wrap">
+        <h4 id="c18vt3">设置 G1 的三条曲线取值：</h4>
+        <div class="g3">
+          <div class="field"><label>曲线①</label><input id="c18v3_1" value="15" type="number"></div>
+          <div class="field"><label>曲线②</label><input id="c18v3_2" value="25" type="number"></div>
+          <div class="field"><label>曲线③</label><input id="c18v3_3" value="35" type="number"></div>
         </div>
-        <div class="pr"><div class="pl"><span class="pname">对比车速列表 km/h（逗号分隔）</span></div>
-          <input type="text" id="e_t1_speeds" value="10, 35, 60, 100"></div>
-        <button class="btn btn-primary" onclick="epsRunTab1()">▶ 绘制助力特性曲线</button>
       </div>
-      <div class="card" style="margin-top:0"><div class="card-h"><span class="icon-n">图</span>目标助力电流 vs 方向盘转矩
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas1a','助力特性曲线')">📥 下载</button>
-      </div><canvas id="ecanvas1a"></canvas></div>
-      <div class="card" style="margin-top:0"><div class="card-h"><span class="icon-n">🌡</span>助力电流热力图
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlHeatmap('ecanvas1b','助力电流热力图')">📥 下载</button>
-      </div><canvas id="ecanvas1b"></canvas></div>
+      <button class="btn btn-primary" onclick="doC18T3()">▶ 计 算 绘 图</button>
+      <div class="c18-cw" id="c18cw3"><canvas class="c18-bc" id="c18cv3"></canvas></div>
+      <button class="c18-btn-dl" onclick="dlC18Plot('t3')">⬇ 下载波德图（白底 PNG）</button>
+      <p class="c18-hint">下载尺寸 1600×1200 px，可直接插入 Word</p>
     </div>
-    <!-- EPS Panel 2: Yaw Rate -->
-    <div class="eps-panel" id="eps-p2" style="padding:16px">
-      <div class="card">
-        <div class="card-h"><span class="icon-n">🚗</span>横摆角速度仿真条件</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="pr"><div class="pl"><span class="pname">车速 v (km/h)</span></div><input type="number" id="e_t2_v" value="35" step="5"></div>
-          <div class="pr"><div class="pl"><span class="pname">驾驶员输入转矩 Td (N·m)</span></div><input type="number" id="e_t2_Td" value="3" step="0.5"></div>
-          <div class="pr"><div class="pl"><span class="pname">Kp</span></div><input type="number" id="e_t2_Kp" value="2" step="0.1"></div>
-          <div class="pr"><div class="pl"><span class="pname">Ki</span></div><input type="number" id="e_t2_Ki" value="1.5" step="0.1"></div>
-          <div class="pr"><div class="pl"><span class="pname">Kd</span></div><input type="number" id="e_t2_Kd" value="0" step="0.1"></div>
-          <div class="pr"><div class="pl"><span class="pname">仿真时长 T (s)</span></div><input type="number" id="e_t2_T" value="8" step="1" min="2" max="30"></div>
+
+    <!-- 任务三: 操纵稳定性 -->
+    <div id="c18p4" class="c18-inner-panel">
+      <div class="info-box" style="margin-bottom:12px;">
+        根据劳斯判据，<b>g₁ &gt; 0</b> 且 <b>g₂ &gt; 0</b> 时系统稳定。可指定特定分析车速（不影响上方任务一/二的 V 设置）。
+      </div>
+      <div class="g2">
+        <div class="field">
+          <label>分析车速 V (m/s)</label>
+          <input id="c18t4V" value="22.22" type="number" step="0.01"
+            oninput="document.getElementById('c18t4kph').value=(+this.value*3.6).toFixed(1)">
         </div>
-        <button class="btn btn-primary" onclick="epsRunTab2()">▶ 运行仿真对比</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
-        <div class="card" style="margin-bottom:0"><div class="pname">机械式稳定时间</div><div class="pval" id="er2_mt" style="font-size:20px">—</div></div>
-        <div class="card" style="margin-bottom:0"><div class="pname">PID-EPS稳定时间</div><div class="pval" id="er2_pt" style="font-size:20px">—</div></div>
-        <div class="card" style="margin-bottom:0"><div class="pname">机械式超调量</div><div class="pval" id="er2_mo" style="font-size:20px">—</div></div>
-        <div class="card" style="margin-bottom:0"><div class="pname">PID-EPS超调量</div><div class="pval" id="er2_po" style="font-size:20px">—</div></div>
-      </div>
-      <div class="card" style="margin-top:8px"><div class="card-h"><span class="icon-n">图</span>横摆角速度响应曲线
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas2a','横摆角速度响应曲线')">📥 下载</button>
-      </div><canvas id="ecanvas2a"></canvas></div>
-      <div class="card" style="margin-top:0"><div class="card-h"><span class="icon-n">图</span>电机助力电流
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas2b','电机助力电流')">📥 下载</button>
-      </div><canvas id="ecanvas2b"></canvas></div>
-    </div>
-    <!-- EPS Panel 3: PID Tuning -->
-    <div class="eps-panel" id="eps-p3" style="padding:16px">
-      <div class="card">
-        <div class="card-h"><span class="icon-n">🎛</span>PID调参分析条件</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="pr"><div class="pl"><span class="pname">车速 v (km/h)</span></div><input type="number" id="e_t3_v" value="35" step="5"></div>
-          <div class="pr"><div class="pl"><span class="pname">驾驶员转矩 Td (N·m)</span></div><input type="number" id="e_t3_Td" value="3" step="0.5"></div>
-          <div class="pr"><div class="pl"><span class="pname">仿真时长 T (s)</span></div><input type="number" id="e_t3_T" value="8" step="1"></div>
+        <div class="field">
+          <label>对应 km/h（参考输入）</label>
+          <input id="c18t4kph" value="80" type="number" step="1"
+            oninput="document.getElementById('c18t4V').value=(+this.value/3.6).toFixed(3)">
         </div>
-        <div class="pr"><div class="pl"><span class="pname">Kp对比列表（逗号分隔）</span></div><input type="text" id="e_t3_kplist" value="0.1, 0.5, 1, 2, 5, 10"></div>
-        <div class="pr"><div class="pl"><span class="pname">Ki对比列表（Kp=2,Kd=0）</span></div><input type="text" id="e_t3_kilist" value="0, 0.5, 1, 1.5, 2, 3"></div>
-        <button class="btn btn-primary" onclick="epsRunTab3()">▶ 运行调参分析</button>
       </div>
-      <div class="card" style="margin-top:0"><div class="card-h"><span class="icon-n">图</span>Kp 对横摆角速度的影响
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas3a','Kp调参')">📥 下载</button>
-      </div><canvas id="ecanvas3a"></canvas></div>
-      <div class="card" style="margin-top:0"><div class="card-h"><span class="icon-n">图</span>Ki 对横摆角速度的影响
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas3b','Ki调参')">📥 下载</button>
-      </div><canvas id="ecanvas3b"></canvas></div>
-    </div>
-    <!-- EPS Panel 4: Return Control -->
-    <div class="eps-panel" id="eps-p4" style="padding:16px">
-      <div class="card">
-        <div class="card-h"><span class="icon-n">↩</span>回正仿真条件</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="pr"><div class="pl"><span class="pname">车速 v (km/h)</span></div><input type="number" id="e_t4_v" value="30" step="5"></div>
-          <div class="pr"><div class="pl"><span class="pname">初始方向盘转角 (°)</span></div><input type="number" id="e_t4_th0" value="90" step="5"></div>
-          <div class="pr"><div class="pl"><span class="pname">仿真时长 T (s)</span></div><input type="number" id="e_t4_T" value="5" step="1"></div>
-          <div class="pr"><div class="pl"><span class="pname">Kp_r 比例增益</span></div><input type="number" id="e_t4_Kpr" value="5" step="0.5"></div>
-          <div class="pr"><div class="pl"><span class="pname">Kd_r 微分增益</span></div><input type="number" id="e_t4_Kdr" value="0.5" step="0.1"></div>
+      <button class="btn btn-primary" onclick="doC18T4()">▶ 计 算 稳 定 性</button>
+      <div id="c18t4res" style="display:none;">
+        <div class="c18-stab-result">
+          <div class="c18-rrow"><span class="c18-rl">特征多项式系数 A₀</span><span class="c18-rv" id="c18rA0">—</span></div>
+          <div class="c18-rrow"><span class="c18-rl">特征多项式系数 A₁</span><span class="c18-rv" id="c18rA1">—</span></div>
+          <div class="c18-rrow"><span class="c18-rl">特征多项式系数 A₂</span><span class="c18-rv" id="c18rA2">—</span></div>
+          <div class="c18-rrow"><span class="c18-rl">特征多项式系数 A₃</span><span class="c18-rv" id="c18rA3">—</span></div>
+          <div class="c18-rrow"><span class="c18-rl">特征多项式系数 A₄</span><span class="c18-rv" id="c18rA4">—</span></div>
+          <div class="c18-rrow" style="border-top:1px solid var(--border);margin-top:4px;padding-top:10px;">
+            <span class="c18-rl">g₁ = A₁A₂ − A₀A₃</span><span class="c18-rv" id="c18rg1">—</span></div>
+          <div class="c18-rrow"><span class="c18-rl">g₂ = A₁A₂A₃ − A₀A₃² − A₁²A₄</span><span class="c18-rv" id="c18rg2">—</span></div>
         </div>
-        <div class="pr"><div class="pl"><span class="pname">Kp_r对比列表</span></div><input type="text" id="e_t4_kprlist" value="1, 3, 5, 10, 20"></div>
-        <button class="btn btn-primary" onclick="epsRunTab4()">▶ 运行回正仿真</button>
+        <div class="c18-verdict" id="c18rvrd">—</div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
-        <div class="card" style="margin-bottom:0"><div class="pname">机械式回正时间</div><div class="pval" id="er4_mt" style="font-size:20px">—</div></div>
-        <div class="card" style="margin-bottom:0"><div class="pname">EPS回正时间</div><div class="pval" id="er4_et" style="font-size:20px">—</div></div>
-      </div>
-      <div class="card" style="margin-top:8px"><div class="card-h"><span class="icon-n">图</span>方向盘回正曲线
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas4a','回正控制曲线')">📥 下载</button>
-      </div><canvas id="ecanvas4a"></canvas></div>
-      <div class="card" style="margin-top:0"><div class="card-h"><span class="icon-n">图</span>不同Kp_r对回正的影响
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas4b','Kp_r参数影响')">📥 下载</button>
-      </div><canvas id="ecanvas4b"></canvas></div>
     </div>
-    <!-- EPS Panel 5: Diff Analysis -->
-    <div class="eps-panel" id="eps-p5" style="padding:16px">
-      <div class="card">
-        <div class="card-h"><span class="icon-n">📊</span>仿真曲线 vs 实车参考曲线对比</div>
-        <div id="e_t5_btn_row" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"></div>
-        <div class="alert info">实车参考：A级对标车统计（5款），电机额定电流约50~65 A。</div>
-      </div>
-      <div class="card" style="margin-top:0"><div class="card-h" id="e_t5_heading"><span class="icon-n">图</span>助力电流对比（10 km/h）
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas5a','助力曲线差异对比')">📥 下载</button>
-      </div><canvas id="ecanvas5a"></canvas></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
-        <div class="card" style="margin-bottom:0"><div class="pname">仿真最大电流</div><div class="pval" id="er5_smax" style="font-size:20px">—</div></div>
-        <div class="card" style="margin-bottom:0"><div class="pname">实车参考最大电流</div><div class="pval" id="er5_rmax" style="font-size:20px">—</div></div>
-      </div>
-      <div class="card" style="margin-top:8px"><div class="card-h"><span class="icon-n">图</span>全车速域电流差值
-        <button class="btn-ghost" style="margin-left:auto;width:auto;padding:6px 14px;font-size:12px" onclick="epsDlChart('ecanvas5b','全车速域电流差值')">📥 下载</button>
-      </div><canvas id="ecanvas5b"></canvas></div>
-    </div>
-  </div><!-- /eps-wrap -->
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ 图片已下载，可直接插入Word</div>
+<div class="status-bar">
+  <div class="status-dot" id="sDot"></div>
+  <span id="sTxt">就绪 — 先确认系统参数，再切换标签页运行仿真</span>
+</div>
+  </div><!-- /eps-v6-wrap -->
 </div><!-- /step6 -->
 
 <!-- ══════════════════════════════════
      STEP 7: 汇总 & 图示
 ══════════════════════════════════ -->
 <div class="step-content" id="step7">
+  <div class="card">
+    <div class="card-h">导出到 17.84 与 17.85</div>
+    <p class="pd">保存当前车轴布置、转向系总角传动比、齿轮齿条行程、原地阻力矩与 EPS 减速参数。完成齿条、齿轮、轴和蜗轮强度校核后，使用该文件开展仿真。</p>
+    <button type="button" class="btn btn-primary" onclick="exportSteeringDesign()">下载转向仿真参数 JSON</button>
+    <p class="pd" id="steeringExportStatus" role="status">17.84 继续补齐电机和车辆侧向参数，17.85 继续补齐整轴侧偏刚度和横摆惯量。</p>
+  </div>
   <div class="card">
     <div class="card-h"><span class="icon-n">⑧</span>全部设计参数汇总表</div>
     <div id="summary_tbl"></div>
@@ -1077,7 +1444,7 @@ var curStep = 0;
 var P = {
   // step0
   ma:2145, af:0.32, p_tire:0.25, f_mu:0.7,
-  Dsw:400, iw:23, eta_p:0.90, L2L1:1.0,
+  Dsw:400, iw:23, eta_p:0.90,
   a_off:60, L_wb:3160, B_track:1430, Rmin:6400,
   // step1
   mn:2.5, z1:6, beta:10, an:20, xn:0.70,
@@ -1097,7 +1464,7 @@ var P = {
   z1w:2, mw:2.5, d1w:31.5, haw:1.0,
   sigH_w:200, sigF_w:56, KAw:1.0, Kvw:1.1, Kbw:1.1
 };
-var FMT={ma:0,af:3,p_tire:3,f_mu:2,Dsw:0,iw:1,eta_p:2,L2L1:2,
+var FMT={ma:0,af:3,p_tire:3,f_mu:2,Dsw:0,iw:1,eta_p:2,
   a_off:0,L_wb:0,B_track:0,Rmin:0,
   mn:2,z1:0,beta:1,an:0,xn:2,ha_star:2,c_star:2,b1:0,b2:0,
   Ar:0,YF2:2,YS2:2,eps_a:2,sigb_rack:0,sigF_rack:0,KFN_rack:2,SF_rack:2,
@@ -1125,19 +1492,17 @@ function calcAll(){
   var G1 = p.ma*g*p.af;  // N 前轴载荷
   // 原地转向阻力矩 Mr = (f/3) · √(G1³/p)  [G1 in N, p in MPa → N·mm]
   var Mr = (p.f_mu / 3) * Math.sqrt(Math.pow(G1, 3) / p.p_tire); // N·mm
-  var Mh = Mr / p.iw; // 方向盘上的转矩 N·mm
-  // 转向盘上的手力 F_sw = Mr*L2L1 / (iw * eta_p * Dsw/2)
-  var Fsw = Mr * p.L2L1 / (p.iw * p.eta_p * p.Dsw/2); // N
-  // 力传动比
-  var iF = p.ma*g*p.af / Fsw;
+  var Mh = Mr / (p.iw * p.eta_p); // 无助力转向轴需求，N·mm
+  var Fsw = Mh / (p.Dsw/2);
+  var iF = p.Dsw * p.iw * p.eta_p / (2*p.a_off); // 计入正效率，教材式(8-21)
   // 两主销中心线延长线到地面交点间距
   var K = p.B_track - 2*p.a_off;
   // 外轮转角
   var theta_out = Math.atan(p.L_wb / (p.Rmin + K/2)) * 180/Math.PI;
   // 内轮转角
   var theta_in  = Math.atan(p.L_wb / (p.Rmin - K/2)) * 180/Math.PI;
-  // 转向盘圈数
-  var n_sw = p.iw * (theta_in) / 360;
+  // 转向盘圈数（锁到锁）
+  var n_sw = p.iw * (theta_in + theta_out) / 360;
   // 齿条行程 S = 2 * r_pinion * theta_inner(rad) (approximate via rack displacement)
   // end-to-end rack displacement ≈ 2 * L_wb * tan(theta_out) / 2 for one side
   var beta_r = p.beta*Math.PI/180;
@@ -1159,7 +1524,7 @@ function calcAll(){
   // 式(3-5): 齿轮齿条线角传动比 i_x (mm/rev of pinion = mm per steering wheel turn)
   var i_x = mn_val * p.z1 * Math.PI / Math.cos(beta_r);
   // 式(3-6): 齿条总行程 S（双向）= i_x × n总（锁到锁总圈数）
-  var n_total = 2 * n_sw;  // 锁到锁总圈数（n_sw 为单向圈数）
+  var n_total = n_sw;  // 锁到锁总圈数 = n_sw（已含双向）
   var rack_stroke = i_x * n_total;
   // 式(3-7): 齿条估算齿数 z₂ = S / (π·m_n / cosβ) = S·cosβ / (π·m_n)
   var z2_est = rack_stroke / (Math.PI * mn_val / Math.cos(beta_r));
@@ -1310,20 +1675,20 @@ function compute(){
   document.getElementById('proc_steer').innerHTML =
     pr('G<sub>1</sub> = m<sub>a</sub>×g×α<sub>f</sub> = '+p.ma+'×9.8×'+p.af,r.G1.toFixed(1)+' N')+
     pr('M<sub>R</sub> = (f/3)·√(G<sub>1</sub>³/p<sub>tire</sub>)',r.Mr.toFixed(1)+' N·mm','pvo')+
-    pr('M<sub>h</sub> = M<sub>R</sub>/i<sub>w</sub> = '+r.Mr.toFixed(0)+'/'+p.iw,r.Mh.toFixed(2)+' N·mm','pvt')+
+    pr('M<sub>h</sub> = M<sub>R</sub>/(i<sub>w</sub>·η<sub>p</sub>)',r.Mh.toFixed(2)+' N·mm','pvt')+
     '<div class="sep"></div>'+
     pr('K = B−2a = '+p.B_track+'−2×'+p.a_off,r.K.toFixed(0)+' mm')+
     pr('θ<sub>out</sub> = arctan(L/(R+K/2))',r.theta_out.toFixed(3)+'°')+
     pr('θ<sub>in</sub>  = arctan(L/(R−K/2))',r.theta_in.toFixed(3)+'°')+
     '<div class="sep"></div>'+
-    pr('F<sub>sw</sub> = M<sub>R</sub>·(L₂/L₁) / (i<sub>w</sub>·η·D<sub>sw</sub>/2)',r.Fsw.toFixed(2)+' N',(r.Fsw<=250?'pvg':'pvr'))+
-    pr('转向盘圈数 n = i<sub>w</sub>×θ<sub>in</sub>/360',r.n_sw.toFixed(3)+' 圈',(r.n_sw>=3.5&&r.n_sw<=4.5?'pvg':''));
+    pr('F<sub>sw</sub> = M<sub>R</sub> / (i<sub>w</sub>·η·D<sub>sw</sub>/2)',r.Fsw.toFixed(2)+' N',(r.Fsw<=250?'pvg':'pvr'))+
+    pr('转向盘圈数 n = i<sub>w</sub>×(θ<sub>in</sub>+θ<sub>out</sub>)/360',r.n_sw.toFixed(3)+' 圈',(r.n_sw>=3.5&&r.n_sw<=4.5?'pvg':''));
 
   document.getElementById('tb_angle').innerHTML =
     '<tr><td class="label">两主销间距 K</td><td class="form">B−2a</td><td class="val">'+r.K.toFixed(0)+'</td><td class="unit">mm</td></tr>'+
     '<tr><td class="label">外轮最大偏转角 θ<sub>out</sub></td><td class="form">arctan(L/(R+K/2))</td><td class="val">'+r.theta_out.toFixed(3)+'</td><td class="unit">°</td></tr>'+
     '<tr><td class="label">内轮最大偏转角 θ<sub>in</sub></td><td class="form">arctan(L/(R−K/2))</td><td class="val">'+r.theta_in.toFixed(3)+'</td><td class="unit">°</td></tr>'+
-    '<tr><td class="label">转向盘圈数</td><td class="form">i<sub>w</sub>×θ<sub>in</sub>/360</td><td class="val">'+r.n_sw.toFixed(3)+'</td><td class="unit">圈</td></tr>';
+    '<tr><td class="label">转向盘圈数</td><td class="form">i<sub>w</sub>×(θ<sub>in</sub>+θ<sub>out</sub>)/360</td><td class="val">'+r.n_sw.toFixed(3)+'</td><td class="unit">圈</td></tr>';
   document.getElementById('vd_steer').outerHTML='<div class="verdict '+(r.Fsw<=250?'pass':'fail')+'" id="vd_steer">'+
     '<div class="vi">'+(r.Fsw<=250?'✅':'❌')+'</div>'+
     '<div class="vt">转向盘手力 F<sub>sw</sub> = '+r.Fsw.toFixed(1)+' N'+(r.Fsw<=250?' ≤ 250 N，符合货车要求。':' > 250 N，转向过重！请增大 i<sub>w</sub> 或转向盘直径。')+'<br>'+
@@ -1357,7 +1722,7 @@ function compute(){
   document.getElementById('rack_stroke').innerHTML =
     '<div style="overflow-x:auto"><table class="tbl"><tbody>'+
     '<tr><td class="label">线角传动比 i<sub>x</sub> <span style="font-size:11px;color:var(--g4)">(3-5)</span></td><td class="form">m<sub>n</sub>·z₁·π/cosβ</td><td class="val">'+r.i_x.toFixed(3)+'</td><td class="unit">mm/rev</td></tr>'+
-    '<tr><td class="label">锁到锁总圈数 n<sub>总</sub></td><td class="form">2×n<sub>sw</sub></td><td class="val">'+r.n_total.toFixed(3)+'</td><td class="unit">圈</td></tr>'+
+    '<tr><td class="label">锁到锁总圈数 n<sub>总</sub></td><td class="form">i<sub>w</sub>×(θ<sub>in</sub>+θ<sub>out</sub>)/360</td><td class="val">'+r.n_total.toFixed(3)+'</td><td class="unit">圈</td></tr>'+
     '<tr><td class="label">齿条总行程 S（双向）<span style="font-size:11px;color:var(--g4)">(3-6)</span></td><td class="form">i<sub>x</sub>·n<sub>总</sub></td><td class="val">'+r.rack_stroke.toFixed(2)+'</td><td class="unit">mm</td></tr>'+
     '<tr><td class="label">齿条估算齿数 z₂ <span style="font-size:11px;color:var(--g4)">(3-7)</span></td><td class="form">S/(π·m<sub>n</sub>/cosβ)，取整</td><td class="val">'+r.z2_est.toFixed(2)+' → <b>'+r.z2_ceil+'</b></td><td class="unit"></td></tr>'+
     '</tbody></table></div>';
@@ -1372,7 +1737,6 @@ function compute(){
     '</tbody></table></div>';
 
   // Step 2 rack check
-  var F_tire = r.Fsw * p.iw * p.eta_p * p.L2L1;
   document.getElementById('rack_check').innerHTML =
     '<div class="sec-ttl">受力分析</div>'+
     '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>力</th><th>公式</th><th>数值</th><th>单位</th></tr></thead><tbody>'+
@@ -1457,7 +1821,7 @@ function compute(){
     '其中 M<sub>h_EPS</sub> = F<sub>hand</sub>×D<sub>sw</sub>/2 为有助力时驾驶员输入方向盘最大转矩</div>'+
     '<div style="overflow-x:auto"><table class="tbl"><tbody>'+
     '<tr><td class="label">转向阻力矩 M<sub>R</sub></td><td class="form">(f/3)·√(G₁³/p)</td><td class="val">'+r.Mr.toFixed(1)+'</td><td class="unit">N·mm</td></tr>'+
-    '<tr><td class="label">转向器角传动比 i<sub>w</sub></td><td class="form">输入值</td><td class="val">'+p.iw+'</td><td class="unit">—</td></tr>'+
+    '<tr><td class="label">转向系总角传动比 i<sub>w</sub></td><td class="form">输入值</td><td class="val">'+p.iw+'</td><td class="unit">—</td></tr>'+
     '<tr><td class="label">转向器正效率 η<sub>p</sub></td><td class="form">输入值</td><td class="val">'+p.eta_p+'</td><td class="unit">—</td></tr>'+
     '<tr><td class="label">有助力方向盘切向力 F<sub>hand</sub></td><td class="form">输入值</td><td class="val">'+p.F_hand+'</td><td class="unit">N</td></tr>'+
     '<tr><td class="label">有助力方向盘最大转矩 M<sub>h_EPS</sub></td><td class="form">F<sub>hand</sub>×D<sub>sw</sub>/2</td><td class="val">'+r.T_sw_EPS.toFixed(1)+'</td><td class="unit">N·mm</td></tr>'+
@@ -1519,11 +1883,11 @@ function buildSummary(){
   var rows=[
     ['①','前轴载荷 G<sub>1</sub>','G<sub>1</sub>','m<sub>a</sub>×g×α<sub>f</sub>',r.G1.toFixed(0),'N',''],
     ['②','原地转向阻力矩','M<sub>R</sub>','(f/3)·√(G<sub>1</sub>³/p)',r.Mr.toFixed(0),'N·mm',''],
-    ['②ʼ','方向盘上的转矩','M<sub>h</sub>','M<sub>R</sub>/i<sub>w</sub>',r.Mh.toFixed(1),'N·mm',''],
+    ['②ʼ','方向盘上的转矩','M<sub>h</sub>','M<sub>R</sub>/(i<sub>w</sub>·η<sub>p</sub>)',r.Mh.toFixed(1),'N·mm',''],
     ['③','转向盘手力','F<sub>sw</sub>','M<sub>R</sub>/(i<sub>w</sub>·η·D/2)',r.Fsw.toFixed(1),'N',r.Fsw<=250?'ok':'fail'],
     ['④','外轮最大偏转角','θ<sub>out</sub>','arctan(L/(R+K/2))',r.theta_out.toFixed(3),'°',''],
     ['⑤','内轮最大偏转角','θ<sub>in</sub>','arctan(L/(R-K/2))',r.theta_in.toFixed(3),'°',''],
-    ['⑥','转向盘圈数','n<sub>sw</sub>','i<sub>w</sub>×θ<sub>in</sub>/360',r.n_sw.toFixed(3),'圈',r.n_sw>=3.5&&r.n_sw<=4.5?'ok':''],
+    ['⑥','转向盘圈数','n<sub>sw</sub>','i<sub>w</sub>×(θ<sub>in</sub>+θ<sub>out</sub>)/360',r.n_sw.toFixed(3),'圈',r.n_sw>=3.5&&r.n_sw<=4.5?'ok':''],
     ['⑦','端面模数','m<sub>t</sub>','m<sub>n</sub>/cosβ',r.mt.toFixed(4),'mm',''],
     ['⑧','分度圆直径','d₁','m<sub>t</sub>×z₁',r.d1.toFixed(3),'mm',''],
     ['⑨','齿顶圆直径','d<sub>a1</sub>','d₁+2m<sub>n</sub>(h<sub>a</sub>*+x<sub>n</sub>)',r.da1.toFixed(3),'mm',''],
@@ -1957,6 +2321,972 @@ function generateSteeringReport(){
   alert('评分报告已生成！请将此 TXT 文件提交给教师。');
 }
 
+// ===========================================
+//  EPS SIMULATION v6 (embedded)
+// ===========================================
+
+'use strict';
+// ─────────────────────────────────────────
+// SYSTEM PARAMETERS
+// ─────────────────────────────────────────
+const steeringId = id => document.getElementById(id);
+
+function setSteeringField(key, value) {
+  steeringId('p_'+key).value = Number.isFinite(value) ? Number(value.toFixed(9)) : '';
+}
+
+function numberFrom(id) {
+  const raw = steeringId(id).value.trim();
+  return raw === '' ? NaN : Number(raw);
+}
+
+function lateralCoefficients(p,u) {
+  const { m, Iz, a, b, k1, k2 } = p;
+  const cross = a*k1-b*k2;
+  const A = (k1+k2)/(m*u), B = cross/(m*u*u)-1;
+  const C = cross/Iz, D = (a*a*k1+b*b*k2)/(Iz*u);
+  const E = -k1/(m*u), F = -a*k1/Iz;
+  return { A,B,C,D,E,F, d0:A*D-B*C, d1:-A-D, r0:C*E-A*F, r1:F, b0:B*F-D*E,b1:E };
+}
+
+const EP_DEFAULTS = {Js:.01,Bs:.01,Ks:180,iw:21.9,Jc:.08,Bc:.35,Kc:2.3,rp:.009,
+  im:18,eta:.75,Jm:.0001,Kt:.046,Bm:.0007,Kb:.01,R:.1,L:.001,Imax:30,Us:12,trail:.04,
+  m:1850,Iz:4050,a:1.288,b:1.512,k1:-35000,k2:-38310};
+let EP = {...EP_DEFAULTS};
+
+function epsV6ReadParams() {
+  const candidate = Object.fromEntries(Object.keys(EP_DEFAULTS).map(k=>[k,numberFrom('p_'+k)]));
+  const positive = ['Js','Ks','iw','Jc','rp','im','eta','Kt','R','L','Imax','Us','m','Iz','a','b'];
+  const nonnegative = ['Bs','Bc','Kc','Jm','Bm','Kb','trail'];
+  if (positive.some(k=>!Number.isFinite(candidate[k])||candidate[k]<=0) || candidate.eta > 1 ||
+      nonnegative.some(k=>!Number.isFinite(candidate[k])||candidate[k]<0) ||
+      ![candidate.k1,candidate.k2].every(k=>Number.isFinite(k)&&k<0)) {
+    setReady('请补齐系统参数。质量、惯量、刚度及传动比须为正值，前后整轴侧偏刚度取负值，效率在 0～1 之间。');
+    return false;
+  }
+  EP = candidate;
+  return true;
+}
+
+function epsV6Apply() {
+  if (!epsV6ReadParams()) return;
+  if (typeof showParking === 'function') showParking();
+  setReady('系统参数已应用，可重新运行各仿真页');
+}
+
+function epsV6Reset() {
+  for (const [key,v] of Object.entries(EP_DEFAULTS)) setSteeringField(key,v);
+  if (typeof importedSteering !== 'undefined') {
+    importedSteering = null;
+    steeringId('eps-import-status').textContent = '已恢复原通用教学参数。';
+  }
+  epsV6Apply();
+}
+
+const cl = (value, lower, upper) => Math.max(lower, Math.min(upper, value));
+
+function fuzzyI(torque, speedKmh) {
+  const t = Math.abs(torque);
+  if (t <= 0.5 || speedKmh >= 120) return 0;
+  const speedFactor = Math.exp(-0.020*Math.max(0,speedKmh));
+  const n = cl((t-1)/4,0,1);
+  const shape = t < 1 ? 0.1*(t-0.5) : 0.05+0.95*n*n*(3-2*n);
+  return Math.min(EP.Imax,EP.Us/EP.R)*speedFactor*shape;
+}
+
+function simulateEPS(mode, input, speedKmh, controls, duration, maxStep, initial = 0) {
+  const u = speedKmh/3.6;
+  if (![u,input,duration,maxStep,initial,...controls].every(Number.isFinite) || u <= 0 || duration <= 0 || maxStep <= 0) {
+    throw new Error('请核对车速、时长、输入和控制器增益。整车二自由度仿真需要非零车速。');
+  }
+  const car = lateralCoefficients(EP,u);
+  const modePID = mode === 'pid';
+  const modeReturn = mode === 'return';
+  const openLoop = mode === 'openloop';
+  const electrical = modePID || modeReturn;
+  const [kp,ki,kd] = controls;
+  const motorGain = EP.eta*EP.im*EP.Kt;
+  const inertia = EP.Jc+EP.Jm*EP.im**2;
+  const damping = EP.Bc+EP.Bm*EP.im**2;
+  const steeringRate = Math.sqrt((EP.Ks+EP.Kc+EP.trail*(-EP.k1)/EP.iw**2)/Math.min(EP.Js,inertia));
+  const stiffnessRate = Math.max(steeringRate,damping/inertia,EP.Bs/EP.Js,
+    Math.abs(car.A)+Math.abs(car.D),Math.sqrt(Math.abs(car.B*car.C)));
+  const electricalStep = electrical ? 0.8*EP.L/(EP.R+(modePID ? kp : 0)) : maxStep;
+  const n = Math.ceil(duration/Math.min(maxStep,0.3/stiffnessRate,electricalStep));
+  if (n > 300000) throw new Error('积分所需步数过多，请核对参数量级、控制器增益或试验时长。');
+  const dt = duration/n;
+  const stride = Math.max(1,Math.ceil(n/2400));
+  const result = { t:[], wz:[], cur:[], ang:[], pinion:[], delta:[], rack:[], ay:[] };
+  let x = [initial,0,initial,0,0,0,0];
+  let integral = 0, previousError = 0, derivative = 0;
+
+  const columnTorque = state => EP.Ks*(state[0]-state[2]);
+  const referenceCurrent = torque => Math.sign(torque)*fuzzyI(torque,speedKmh);
+  const actualCurrent = state => openLoop ? referenceCurrent(columnTorque(state)) : electrical ? state[6] : 0;
+  function slope(state, voltage) {
+    const [ts,ws,tc,wc,beta,yaw,current] = state;
+    const frontAngle = tc/EP.iw;
+    const torque = columnTorque(state);
+    const frontForce = EP.k1*(beta+EP.a*yaw/u-frontAngle);
+    const resistingTorque = EP.Kc*tc+EP.trail*frontForce/EP.iw;
+    let rate = electrical ? (voltage-EP.R*current-EP.Kb*EP.im*wc)/EP.L : 0;
+    if ((current >= EP.Imax && rate > 0) || (current <= -EP.Imax && rate < 0)) rate = 0;
+    return [ws,(input-EP.Bs*ws-torque)/EP.Js,wc,
+      (torque-damping*wc-resistingTorque+motorGain*actualCurrent(state))/inertia,
+      car.A*beta+car.B*yaw+car.E*frontAngle,car.C*beta+car.D*yaw+car.F*frontAngle,rate];
+  }
+
+  for (let step = 0; step <= n; step++) {
+    let voltage = 0;
+    if (modePID) {
+      const error = referenceCurrent(columnTorque(x))-x[6];
+      // Filter the finite-difference derivative and stop integration into a saturated actuator.
+      derivative += dt/(0.02+dt)*((error-previousError)/dt-derivative);
+      const candidate = kp*error+ki*integral+kd*derivative;
+      if (Math.abs(candidate)<EP.Us || candidate*error<0) integral += dt*error;
+      voltage = cl(kp*error+ki*integral+kd*derivative,-EP.Us,EP.Us);
+      previousError = error;
+    } else if (modeReturn) voltage = cl(-kp*x[2]-kd*x[3],-EP.Us,EP.Us);
+
+    const k1 = slope(x,voltage);
+    if (step%stride === 0 || step === n) {
+      result.t.push(step*dt);
+      result.wz.push(x[5]);
+      result.cur.push(actualCurrent(x));
+      result.ang.push(x[0]*180/Math.PI);
+      result.pinion.push(x[2]*180/Math.PI);
+      result.delta.push(x[2]/EP.iw*180/Math.PI);
+      result.rack.push(1000*EP.rp*x[2]);
+      result.ay.push(u*(k1[4]+x[5]));
+    }
+    if (step === n) break;
+    const k2 = slope(x.map((v,i)=>v+dt*k1[i]/2),voltage);
+    const k3 = slope(x.map((v,i)=>v+dt*k2[i]/2),voltage);
+    const k4 = slope(x.map((v,i)=>v+dt*k3[i]),voltage);
+    x = x.map((v,i)=>v+dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
+    x[6] = cl(x[6],-EP.Imax,EP.Imax);
+    if (!x.every(Number.isFinite)) throw new Error('数值积分溢出，请核对输入量级和控制器增益。');
+  }
+  return result;
+}
+
+function simulate(mode,Td,v,Kp,Ki,Kd,T,dt) {
+  return simulateEPS(mode,Td,v,[Kp,Ki,Kd],T,dt);
+}
+
+function simRet(withEPS,theta,v,kp,kd,T,dt) {
+  return simulateEPS(withEPS?'return':'mechanical',0,v,[kp,0,kd],T,dt,theta);
+}
+
+function isQuasiSteady(signal) {
+  if (signal.length < 2) return false;
+  const tail = signal.slice(Math.floor(.9*signal.length));
+  const last = tail.at(-1);
+  return tail.every(value=>Math.abs(value-last) <= Math.max(1e-5,.01*Math.abs(last)));
+}
+
+function settleTime(t,signal,band) {
+  const last = signal.at(-1);
+  if (!isQuasiSteady(signal) || Math.abs(last)<1e-6) return null;
+  for (let i=t.length-2;i>=0;i--) if (Math.abs(signal[i]-last)>Math.abs(last)*band) return t[i+1];
+  return 0;
+}
+
+function overshoot(signal) {
+  const last = signal.at(-1);
+  if (!isQuasiSteady(signal) || Math.abs(last)<1e-6) return null;
+  return 100*Math.max(0,...signal.map(value=>value/last-1));
+}
+
+function retTime(t,angles,band) {
+  for (let i=t.length-1;i>=0;i--) if (Math.abs(angles[i])>band) return t[i+1] ?? null;
+  return 0;
+}
+
+// // CHART ENGINE — dual theme (dark screen / white export)
+// ─────────────────────────────────────────
+var PAL=['#0077cc','#ff6a2f','#22aa00','#cc8800','#cc0066','#7733cc','#009966','#bb6600'];
+// For screen (dark) we use brighter versions
+var PAL_DARK=['#00ddff','#ff6a2f','#55ff33','#ffc107','#ff6090','#c084fc','#34d399','#fbbf24'];
+
+// Cache: {datasets, opts, legendItems, title}
+var CC={};
+
+function adaptColor(c,light){
+  if(!light)return PAL_DARK[PAL.indexOf(c)]||c;
+  return c;
+}
+
+// Core rendering — works on any ctx with explicit dimensions
+function renderChartCore(ctx, W, H, datasets, opts, light, legendItems, title){
+  const dpr=1; // already scaled externally
+  const hasTitle=title&&title.length>0;
+  const hasLegend=legendItems&&legendItems.length>0;
+  const titleH=hasTitle?42:0;
+  const legendH=hasLegend?Math.ceil(legendItems.length/4)*32+16:0;
+  const pad={l:72,r:22,t:16,b:52};
+
+  const chartTop=titleH+pad.t;
+  const chartH=H-titleH-legendH-pad.t-pad.b;
+  const chartW=W-pad.l-pad.r;
+
+  // Outer background
+  ctx.fillStyle=light?'#ffffff':'#000000';
+  ctx.fillRect(0,0,W,H);
+
+  // Title
+  if(hasTitle){
+    ctx.fillStyle=light?'#111':'#eaf4ff';
+    ctx.font=`bold ${light?22:18}px "Microsoft YaHei","Segoe UI",sans-serif`;
+    ctx.textAlign='center';
+    ctx.fillText(title,W/2,titleH-8);
+  }
+
+  // Compute axis ranges
+  let xMn=Infinity,xMx=-Infinity,yMn=Infinity,yMx=-Infinity;
+  for(const ds of datasets){if(!ds.x||!ds.y)continue;for(const v of ds.x)if(isFinite(v)){xMn=Math.min(xMn,v);xMx=Math.max(xMx,v);}for(const v of ds.y)if(isFinite(v)){yMn=Math.min(yMn,v);yMx=Math.max(yMx,v);}}
+  if(!isFinite(xMn)){xMn=0;xMx=1;}if(!isFinite(yMn)){yMn=0;yMx=1;}
+  if(opts.yMin!==undefined)yMn=opts.yMin;if(opts.yMax!==undefined)yMx=opts.yMax;
+  if(opts.xMin!==undefined)xMn=opts.xMin;if(opts.xMax!==undefined)xMx=opts.xMax;
+  const xR=xMx-xMn||1,yR=yMx-yMn||1;
+  const xL=xMn,xRR=xMx+xR*.02,yB=yMn-yR*.06,yT=yMx+yR*.1;
+  const toX=v=>pad.l+(v-xL)/(xRR-xL)*chartW;
+  const toY=v=>chartTop+chartH-(v-yB)/(yT-yB)*chartH;
+
+  // Chart bg
+  ctx.fillStyle=light?'#f4f7fb':'#060e18';
+  ctx.fillRect(pad.l,chartTop,chartW,chartH);
+
+  // Grid
+  const nX=6,nY=5;
+  ctx.strokeStyle=light?'#ccddee':'#1a2e45';ctx.lineWidth=light?1:1;
+  for(let i=0;i<=nX;i++){const x=pad.l+i*chartW/nX;ctx.beginPath();ctx.moveTo(x,chartTop);ctx.lineTo(x,chartTop+chartH);ctx.stroke();}
+  for(let i=0;i<=nY;i++){const y=chartTop+i*chartH/nY;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+chartW,y);ctx.stroke();}
+
+  // Zero line
+  if(yB<0&&yT>0){const y0=toY(0);ctx.setLineDash([6,4]);ctx.strokeStyle=light?'#9aa':'#2a5575';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(pad.l,y0);ctx.lineTo(pad.l+chartW,y0);ctx.stroke();ctx.setLineDash([]);}
+
+  // Border
+  ctx.strokeStyle=light?'#7a9ab0':'#243d5a';ctx.lineWidth=1.5;ctx.strokeRect(pad.l,chartTop,chartW,chartH);
+
+  // Axis tick labels
+  const fs=light?15:13;
+  ctx.fillStyle=light?'#334455':'#7aabcc';ctx.font=`bold ${fs}px monospace`;ctx.textAlign='center';
+  for(let i=0;i<=nX;i++){const val=xL+i*(xRR-xL)/nX;ctx.fillText(val.toFixed(val>=100?0:1),pad.l+i*chartW/nX,chartTop+chartH+22);}
+  ctx.textAlign='right';
+  for(let i=0;i<=nY;i++){const val=yB+(nY-i)*(yT-yB)/nY;ctx.fillText(val.toFixed(Math.abs(val)>=10?2:3),pad.l-7,chartTop+i*chartH/nY+5);}
+
+  // Axis labels
+  ctx.fillStyle=light?'#445566':'#6090b0';ctx.font=`${light?15:13}px "Microsoft YaHei",sans-serif`;
+  ctx.textAlign='center';
+  ctx.fillText(opts.xLabel||'',pad.l+chartW/2,chartTop+chartH+44);
+  ctx.save();ctx.translate(16,chartTop+chartH/2);ctx.rotate(-Math.PI/2);ctx.fillText(opts.yLabel||'',0,0);ctx.restore();
+
+  // Data lines
+  for(const ds of datasets){
+    if(!ds.x||!ds.y||!ds.x.length)continue;
+    ctx.save();
+    const c=light?(PAL.indexOf(ds.screenColor)>=0?ds.screenColor:(ds.screenColor==='#cccccc'?'#555555':ds.screenColor||'#000')):ds.screenColor||'#fff';
+    ctx.strokeStyle=c;
+    ctx.lineWidth=(ds.lw||2.5)*(light?1.2:1);
+    if(ds.dash)ctx.setLineDash(ds.dash.map(v=>v*(light?1:1)));
+    ctx.beginPath();
+    const step=Math.max(1,Math.floor(ds.x.length/(chartW*2)));
+    let first=true;
+    for(let i=0;i<ds.x.length;i+=step){const px=toX(ds.x[i]),py=toY(ds.y[i]);if(first){ctx.moveTo(px,py);first=false;}else ctx.lineTo(px,py);}
+    ctx.stroke();ctx.setLineDash([]);ctx.restore();
+  }
+
+  // Legend (in image)
+  if(hasLegend){
+    const ly=H-legendH+14;
+    const itemW=Math.min(200,W/Math.min(legendItems.length,4));
+    ctx.font=`bold ${light?15:13}px "Microsoft YaHei",sans-serif`;
+    legendItems.forEach((item,i)=>{
+      const col=i%4,row=Math.floor(i/4);
+      const lx=pad.l+col*itemW;const lly=ly+row*28;
+      const c=light?(item.screenColor==='#cccccc'?'#555':item.screenColor):item.screenColor;
+      ctx.fillStyle=c;
+      ctx.fillRect(lx,lly-8,28,5);
+      ctx.fillStyle=light?'#333':'#aaccee';
+      ctx.textAlign='left';
+      ctx.fillText(item.label,lx+34,lly-3);
+    });
+  }
+}
+
+// Screen drawChart — uses dark theme, sets up canvas
+function drawChart(canvasId,datasets,opts,legendItems,title){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  // Store for export
+  CC[canvasId]={datasets:datasets.map(ds=>({...ds})),opts:{...opts},legendItems,title};
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.parentElement.clientWidth-28;
+  const h=Math.max(200,Math.min(300,Math.round(w*.58)));
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  // Dark theme pass
+  renderChartCore(ctx,w,h,datasets,opts,false,null,null);
+}
+
+// Screen heatmap
+function drawHeatmap(canvasId){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas)return;
+  CC[canvasId]={type:'heatmap'};
+  const dpr=window.devicePixelRatio||1;
+  const w=canvas.parentElement.clientWidth-28;
+  const h=Math.max(200,Math.min(280,Math.round(w*.55)));
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';
+  const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  _drawHeatmapCore(ctx,w,h,false);
+}
+
+function _drawHeatmapCore(ctx,W,H,light){
+  const pad={l:60,r:80,t:light?50:16,b:52};
+  const pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+  ctx.fillStyle=light?'#ffffff':'#000000';ctx.fillRect(0,0,W,H);
+  if(light){ctx.fillStyle='#111';ctx.font='bold 20px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('助力电流热力图（转矩×车速）',W/2,30);}
+  const NX=100,NY=80;
+  for(let ix=0;ix<NX;ix++)for(let iy=0;iy<NY;iy++){
+    const tv=ix/NX*8,sv=iy/NY*120,val=fuzzyI(tv,sv)/Math.min(EP.Imax,EP.Us/EP.R);
+    const r=Math.round(val<.5?0:(val-.5)*2*200),g=Math.round(val<.5?val*2*160:(1-(val-.5)*2)*160),b=Math.round(val<.5?140+val*2*80:(1-(val-.5)*2)*100);
+    ctx.fillStyle=`rgb(${r},${g},${b})`;
+    ctx.fillRect(pad.l+ix*pw/NX,pad.t+(NY-1-iy)*ph/NY,pw/NX+1,ph/NY+1);
+  }
+  ctx.strokeStyle=light?'#888':'#243d5a';ctx.lineWidth=1.5;ctx.strokeRect(pad.l,pad.t,pw,ph);
+  const fs=light?15:13;
+  ctx.fillStyle=light?'#334455':'#7aabcc';ctx.font=`bold ${fs}px monospace`;ctx.textAlign='center';
+  for(let i=0;i<=5;i++)ctx.fillText((i*8/5).toFixed(1),pad.l+i*pw/5,pad.t+ph+22);
+  ctx.fillStyle=light?'#445566':'#6090b0';ctx.font=`${fs}px "Microsoft YaHei",sans-serif`;ctx.fillText('转矩 (N·m)',pad.l+pw/2,H-6);
+  ctx.fillStyle=light?'#334455':'#7aabcc';ctx.font=`bold ${fs}px monospace`;ctx.textAlign='right';
+  for(let i=0;i<=4;i++)ctx.fillText((i*30),pad.l-5,pad.t+(4-i)*ph/4+4);
+  ctx.save();ctx.translate(14,pad.t+ph/2);ctx.rotate(-Math.PI/2);ctx.fillStyle=light?'#445566':'#6090b0';ctx.font=`${fs}px "Microsoft YaHei",sans-serif`;ctx.textAlign='center';ctx.fillText('车速 (km/h)',0,0);ctx.restore();
+  // Colorbar
+  const cbX=pad.l+pw+10,cbW=18;
+  for(let i=0;i<ph;i++){const val=1-i/ph,r=Math.round(val<.5?0:(val-.5)*2*200),g=Math.round(val<.5?val*2*160:(1-(val-.5)*2)*160),b=Math.round(val<.5?140+val*2*80:(1-(val-.5)*2)*100);ctx.fillStyle=`rgb(${r},${g},${b})`;ctx.fillRect(cbX,pad.t+i,cbW,2);}
+  ctx.strokeStyle=light?'#888':'#243d5a';ctx.strokeRect(cbX,pad.t,cbW,ph);
+  ctx.fillStyle=light?'#333':'#7aabcc';ctx.font=`${fs-1}px monospace`;ctx.textAlign='left';
+  ctx.fillText(Math.min(EP.Imax,EP.Us/EP.R).toFixed(0)+' A',cbX+cbW+4,pad.t+8);ctx.fillText((Math.min(EP.Imax,EP.Us/EP.R)/2).toFixed(1)+' A',cbX+cbW+4,pad.t+ph/2+4);ctx.fillText('0A',cbX+cbW+4,pad.t+ph+4);
+}
+
+// ─────────────────────────────────────────
+// DOWNLOAD FUNCTIONS
+// ─────────────────────────────────────────
+function dlChart(id, filename){
+  const c=CC[id];
+  if(!c){showToast('⚠ 请先运行仿真生成图表');return;}
+  const W=1600,H=1000;
+  const oc=document.createElement('canvas');
+  oc.width=W;oc.height=H;
+  const ctx=oc.getContext('2d');
+  renderChartCore(ctx,W,H,c.datasets,c.opts,true,c.legendItems,c.title||filename.replace(/_/g,' '));
+  _triggerDownload(oc,filename+'.png');
+}
+
+function dlHeatmap(id, filename){
+  const W=1600,H=1000;
+  const oc=document.createElement('canvas');
+  oc.width=W;oc.height=H;
+  const ctx=oc.getContext('2d');
+  _drawHeatmapCore(ctx,W,H,true);
+  _triggerDownload(oc,filename+'.png');
+}
+
+function _triggerDownload(canvas,name){
+  const link=document.createElement('a');
+  link.download=name;
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+  showToast('✅ 图片已下载，可直接插入Word');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─────────────────────────────────────────
+// STATUS
+// ─────────────────────────────────────────
+function setBusy(m){document.getElementById('sDot').classList.add('busy');document.getElementById('sTxt').textContent=m;}
+function setReady(m){document.getElementById('sDot').classList.remove('busy');document.getElementById('sTxt').textContent=m;}
+
+// ─────────────────────────────────────────
+// TAB RUNNERS
+// ─────────────────────────────────────────
+function epsNumber(id, min, max) {
+  const number = numberFrom(id);
+  if (!Number.isFinite(number) || number < min || number > max) {
+    const label = steeringId(id).parentElement.querySelector('label')?.textContent.trim() || '输入值';
+    throw new Error(`${label}应在 ${min}～${max} 范围内。`);
+  }
+  return number;
+}
+
+function epsList(id,min,max) {
+  const raw = steeringId(id).value.trim();
+  const list = raw ? raw.split(/[,，;；\s]+/).map(Number) : [];
+  if (!list.length || list.length > 8 || list.some(x=>!Number.isFinite(x)||x<min||x>max)) {
+    throw new Error(`请填写1～8个 ${min}～${max} 之间的数值。`);
+  }
+  return [...new Set(list)];
+}
+
+function epsRun(message,work) {
+  setBusy(message);
+  setTimeout(()=>{
+    try { work(); }
+    catch (error) { setReady(error.message); }
+  },35);
+}
+
+function runTab1() {
+  if (!epsV6ReadParams()) return;
+  epsRun('绘制助力特性曲线…',()=>{
+    const tMin=epsNumber('t1_tmin',0,99), tMax=epsNumber('t1_tmax',0.1,100);
+    if(tMax<=tMin) throw new Error('最大转矩应大于最小转矩。');
+    const speeds=epsList('t1_speeds',0,160);
+    const torques=Array.from({length:201},(_,i)=>tMin+i*(tMax-tMin)/200);
+    const legend=speeds.map((v,i)=>({screenColor:PAL_DARK[i%8],label:`${v} km/h`}));
+    const ds=speeds.map((v,i)=>({x:torques,y:torques.map(t=>fuzzyI(t,v)),screenColor:legend[i].screenColor,lw:3}));
+    drawChart('canvas1a',ds,{xLabel:'传感器扭矩幅值 (N·m)',yLabel:'目标电流幅值 (A)',xMin:tMin,xMax:tMax,yMin:0,yMax:Math.min(EP.Imax,EP.Us/EP.R)*1.05},legend,'车速感应助力曲线');
+    steeringId('legend1a').innerHTML=legend.map(l=>`<div class="legend-item"><div class="legend-line" style="background:${l.screenColor}"></div>${l.label}</div>`).join('');
+    drawHeatmap('canvas1b');
+    setReady('助力特性曲线已更新');
+  });
+}
+
+const epsColors = ['#cccccc','#ff6a2f','#00ddff'];
+const epsModes = ['同机构无助力','EPS 理想电流跟踪','EPS PID 电流控制'];
+
+function epsSeries(result,key,color,dash) {
+  return {x:result.t,y:result[key],screenColor:color,lw:2.3,dash};
+}
+
+function runTab2() {
+  if (!epsV6ReadParams()) return;
+  epsRun('运行横摆角速度仿真…',()=>{
+    const v=epsNumber('t2_v',1,160), Td=epsNumber('t2_Td',-50,50), T=epsNumber('t2_T',1,30);
+    const kp=epsNumber('t2_Kp',0,100),ki=epsNumber('t2_Ki',0,100),kd=epsNumber('t2_Kd',0,10);
+    const results = [simulate('mechanical',Td,v,0,0,0,T,.001),
+      simulate('openloop',Td,v,0,0,0,T,.001),simulate('pid',Td,v,kp,ki,kd,T,.001)];
+    const leg=epsModes.map((label,i)=>({screenColor:epsColors[i],label,dash:i===0?[5,4]:undefined}));
+    const graph=(id,key,units,title,indices)=>drawChart(id,indices.map(i=>epsSeries(results[i],key,epsColors[i],leg[i].dash)),
+      {xLabel:'时间 (s)',yLabel:units,xMin:0,xMax:T},indices.map(i=>leg[i]),`${title} · ${v} km/h · ${Td} N·m`);
+    graph('canvas2a','wz','横摆角速度 (rad/s)','横摆角速度响应',[0,1,2]);
+    graph('canvas2b','cur','电流 (A)','有符号的助力电流',[1,2]);
+    graph('canvas2c','rack','齿条位移 (mm)','齿条位移响应',[0,1,2]);
+    ['m','o','p'].forEach((key,i)=>{
+      const r=results[i], t=settleTime(r.t,r.wz,.02), over=overshoot(r.wz);
+      steeringId(`r2_${key}t`).textContent=t===null?'—':`${t.toFixed(2)} s`;
+      steeringId(`r2_${key}o`).textContent=over===null?'—':`${over.toFixed(1)}%`;
+    });
+    const peak = (values) => Math.max(...values.map(Math.abs));
+    const peakRack = Math.max(...results.map(r=>peak(r.rack)));
+    const peakAy = Math.max(...results.map(r=>peak(r.ay)));
+    const peakDelta = Math.max(...results.map(r=>peak(r.delta)));
+    const available = typeof importedSteering === 'undefined' ? null : importedSteering?.steering.rackTravelM*500;
+    steeringId('eps-dynamic-note').textContent = `三种工况最大前轮转角幅值 ${peakDelta.toFixed(2)}°，峰值侧向加速度 ${(peakAy/9.8).toFixed(2)}g，最大齿条位移幅值 ${peakRack.toFixed(1)} mm。`+
+      (Number.isFinite(available) ? ` 导入的单侧设计行程 ${available.toFixed(1)} mm${peakRack>available?'，已超出行程，需复核限位。':'。'}` : '')+
+      (peakDelta>7 || peakAy>0.4*9.8 ? ' 当前响应较大，读数需按线性轮胎、小转角假设复核。' : '');
+    setReady('横摆角速度、电流与齿条位移已更新');
+  });
+}
+
+function resetTab2() {
+  for (const [id,value] of Object.entries({t2_v:35,t2_Td:3,t2_Kp:2,t2_Ki:1.5,t2_Kd:0,t2_T:8})) steeringId(id).value=value;
+}
+
+function runTab3() {
+  if (!epsV6ReadParams()) return;
+  epsRun('运行 PID 参数对比…',()=>{
+    const v=epsNumber('t3_v',1,160), Td=epsNumber('t3_Td',-50,50), T=epsNumber('t3_T',1,30);
+    const kpL=epsList('t3_kplist',0,100), kiL=epsList('t3_kilist',0,100);
+    function compare(list,label,fn,canvas,legend,title) {
+      const leg=list.map((gain,i)=>({screenColor:PAL_DARK[i%8],label:`${label}=${gain}`}));
+      const series=list.map((gain,i)=>epsSeries(fn(gain),'wz',leg[i].screenColor));
+      drawChart(canvas,series,{xLabel:'时间 (s)',yLabel:'横摆角速度 (rad/s)',xMin:0,xMax:T},leg,title);
+      steeringId(legend).innerHTML=leg.map(l=>`<div class="legend-item"><div class="legend-line" style="background:${l.screenColor}"></div>${l.label}</div>`).join('');
+    }
+    compare(kpL,'Kp',kp=>simulate('pid',Td,v,kp,0,0,T,.002),'canvas3a','legend3a',`Kp 对横摆角速度的影响 · Ki=Kd=0 · ${v} km/h`);
+    compare(kiL,'Ki',ki=>simulate('pid',Td,v,2,ki,0,T,.002),'canvas3b','legend3b',`Ki 对横摆角速度的影响 · Kp=2，Kd=0 · ${v} km/h`);
+    setReady('PID 参数对比已更新');
+  });
+}
+
+function runTab4() {
+  if (!epsV6ReadParams()) return;
+  epsRun('运行回正仿真…',()=>{
+    const v=epsNumber('t4_v',1,160), T=epsNumber('t4_T',1,30), initial=epsNumber('t4_th0',-360,360);
+    const kp=epsNumber('t4_Kpr',0,100), kd=epsNumber('t4_Kdr',0,10), gains=epsList('t4_kprlist',0,100);
+    const th=initial*Math.PI/180;
+    const m=simRet(false,th,v,0,0,T,.001), e=simRet(true,th,v,kp,kd,T,.001);
+    const view={xLabel:'时间 (s)',yLabel:'方向盘转角 (°)',xMin:0,xMax:T};
+    const leg=[{screenColor:epsColors[0],label:'被动回正',dash:[5,4]},
+      {screenColor:epsColors[2],label:`EPS 回正 Kpr=${kp}，Kdr=${kd}`}];
+    drawChart('canvas4a',[epsSeries(m,'ang',epsColors[0],[5,4]),epsSeries(e,'ang',epsColors[2])],view,leg,
+      `进入并保持 ±5° 的回正响应 · 初始角 ${initial}° · ${v} km/h`);
+    for (const [id,r] of [['r4_mt',m],['r4_et',e]]) {
+      const time=retTime(r.t,r.ang,5);
+      steeringId(id).textContent=time===null?`>${T} s`:`${time.toFixed(2)} s`;
+    }
+    const labels=gains.map((val,i)=>({screenColor:PAL_DARK[i%8],label:`Kpr=${val}`}));
+    const series=gains.map((val,i)=>epsSeries(simRet(true,th,v,val,kd,T,.001),'ang',labels[i].screenColor));
+    drawChart('canvas4b',series,view,labels,`比例增益对回正的影响 · Kdr=${kd} · ${v} km/h`);
+    steeringId('legend4b').innerHTML=labels.map(l=>`<div class="legend-item"><div class="legend-line" style="background:${l.screenColor}"></div>${l.label}</div>`).join('');
+    setReady('回正仿真已更新');
+  });
+}
+
+var REAL_IMAX=60;
+function realSpeedFactor(v){return 0.95*Math.exp(-0.016*v)+0.05;}
+function realShape(t){if(t<1)return 0;if(t>=5)return 1.0;const n=(t-1)/4;return n*n*(3-2*n);}
+function realI(t,v){t=Math.abs(t);return REAL_IMAX*realSpeedFactor(v)*realShape(t);}
+
+var t5Speed=10;
+
+// 从 Tab1 速度列表动态构建按钮，若当前选中速度不在列表中则默认选第一个
+function t5BuildButtons(){
+  const speeds=document.getElementById('t1_speeds').value
+    .split(',').map(s=>parseFloat(s.trim())).filter(x=>Number.isFinite(x)&&x>=0);
+  if(!speeds.length)return;
+  if(!speeds.includes(t5Speed))t5Speed=speeds[0];
+  const row=document.getElementById('t5_btn_row');
+  row.innerHTML=speeds.map(v=>`<button class="btn ${v===t5Speed?'btn-primary':'btn-ghost'}"
+    style="width:auto;padding:10px 18px;margin-top:0;"
+    onclick="t5SetSpeed(${v})" data-t5v="${v}">${v} km/h</button>`).join('');
+}
+
+function t5SetSpeed(v){
+  t5Speed=v;
+  document.querySelectorAll('#t5_btn_row button').forEach(b=>{
+    const bv=parseFloat(b.dataset.t5v);
+    b.className='btn '+(bv===v?'btn-primary':'btn-ghost');
+    b.style.width='auto';b.style.padding='10px 18px';b.style.marginTop='0';
+  });
+  _drawTab5Charts(v);
+}
+
+function _drawTab5Charts(v){
+  const N=200,torqs=Array.from({length:N},(_,i)=>i*8/(N-1));
+  const simDs={x:torqs,y:torqs.map(t=>fuzzyI(t,v)),screenColor:'#00ddff',lw:3};
+  const realDs={x:torqs,y:torqs.map(t=>realI(t,v)),screenColor:'#ff6a2f',lw:3,dash:[8,4]};
+  const yMax=Math.ceil(Math.max(...realDs.y,...simDs.y)/5)*5+5;
+  drawChart('canvas5a',[simDs,realDs],{xLabel:'方向盘转矩 (N·m)',yLabel:'电流 I (A)',xMin:0,xMax:8,yMin:0,yMax:yMax},
+    [{screenColor:'#00ddff',label:`仿真 ${v}km/h`},{screenColor:'#ff6a2f',label:`教学对照 ${v}km/h`}],
+    `助力电流对比（${v} km/h）`);
+  document.getElementById('t5_heading').textContent=`助力电流对比（${v} km/h）`;
+  // metric cards
+  const smax=fuzzyI(8,v),rmax=realI(8,v),s3=fuzzyI(3,v),r3=realI(3,v);
+  document.getElementById('r5_smax').textContent=smax.toFixed(1)+' A';
+  document.getElementById('r5_rmax').textContent=rmax.toFixed(1)+' A';
+  document.getElementById('r5_s3').textContent=s3.toFixed(1)+' A';
+  document.getElementById('r5_r3').textContent=r3.toFixed(1)+' A';
+  document.getElementById('r5_ratio').textContent=(smax/rmax*100).toFixed(0)+'%';
+  // diff curve (gap at T=5 across speeds)
+  const speeds=Array.from({length:120},(_,i)=>i+1);
+  const diffDs={x:speeds,y:speeds.map(s=>realI(5,s)-fuzzyI(5,s)),screenColor:'#ffc107',lw:2.5};
+  const simLine={x:speeds,y:speeds.map(s=>fuzzyI(5,s)),screenColor:'#00ddff',lw:2,dash:[6,4]};
+  const realLine={x:speeds,y:speeds.map(s=>realI(5,s)),screenColor:'#ff6a2f',lw:2,dash:[6,4]};
+  drawChart('canvas5b',[diffDs,simLine,realLine],{xLabel:'车速 (km/h)',yLabel:'电流 (A)',xMin:0,xMax:120},
+    [{screenColor:'#ffc107',label:'差值 ΔI'},{screenColor:'#00ddff',label:'仿真@5N·m'},{screenColor:'#ff6a2f',label:'对照@5N·m'}],
+    '全车速域电流差值（T=5 N·m处）');
+}
+
+function runTab5(){if (!epsV6ReadParams()) return; t5BuildButtons();_drawTab5Charts(t5Speed);}
+
+// ─────────────────────────────────────────
+// TAB SWITCH
+// ─────────────────────────────────────────
+var EPS_V6_RUNNERS=[null,runTab1,runTab2,runTab3,runTab4,runTab5,runTab6];
+function epsV6SwitchTab(idx){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.tab-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  if(EPS_V6_RUNNERS[idx])setTimeout(EPS_V6_RUNNERS[idx],80);
+  else setReady('修改参数后点击【✔ 应用参数】，再切换其他标签页运行仿真');
+}
+window.addEventListener('load',()=>{epsV6ReadParams();setReady('就绪 — 系统参数已加载，可切换标签页运行仿真并下载图片');});
+window.addEventListener('resize',()=>{const idx=[...document.querySelectorAll('.tab-panel')].findIndex(p=>p.classList.contains('active'));if(idx>0&&EPS_V6_RUNNERS[idx])setTimeout(EPS_V6_RUNNERS[idx],120);});
+
+// ════════════════════════════════════════════════════════
+//  案例18: 复数运算
+// ════════════════════════════════════════════════════════
+var cx={
+  n:v=>({r:+v,i:0}),
+  add:(a,b)=>({r:a.r+b.r,i:a.i+b.i}),
+  sub:(a,b)=>({r:a.r-b.r,i:a.i-b.i}),
+  mul:(a,b)=>({r:a.r*b.r-a.i*b.i,i:a.r*b.i+a.i*b.r}),
+  div:(a,b)=>{const d=b.r*b.r+b.i*b.i;if(!d)return{r:1e18,i:1e18};
+    return{r:(a.r*b.r+a.i*b.i)/d,i:(a.i*b.r-a.r*b.i)/d};},
+  sc:(a,k)=>({r:a.r*k,i:a.i*k}),
+  abs:a=>Math.sqrt(a.r*a.r+a.i*a.i),
+  arg:a=>Math.atan2(a.i,a.r)*180/Math.PI
+};
+
+// ════════════════════════════════════════════════════════
+//  案例18: 频率工具
+// ════════════════════════════════════════════════════════
+function logspace18(lo,hi,n){
+  const a=[];for(let i=0;i<n;i++)a.push(Math.pow(10,lo+(hi-lo)*i/(n-1)));return a;
+}
+var FREQS18=logspace18(-1,3,400);
+function unwraphase(ph){
+  const o=[ph[0]];
+  for(let i=1;i<ph.length;i++){
+    let d=ph[i]-o[i-1];
+    while(d>180)d-=360;while(d<-180)d+=360;o.push(o[i-1]+d);
+  }
+  return o;
+}
+
+// ════════════════════════════════════════════════════════
+//  案例18: 读取参数（复合v5 P对象）
+//  共用: EP.m, EP.Iz, EP.a, EP.b, EP.k1(→K1), EP.k2(→K2),
+//         EP.iw(→G2), EP.im(→G1), EP.Jm, EP.Bm, EP.Kt(→Ka)
+//  专属: c18_Ks, c18_d, c18_K, c18_Jr, c18_Br, c18_V
+// ════════════════════════════════════════════════════════
+function getC18p() {
+  const get = id => numberFrom('c18_'+id);
+  return { ...EP, G1:EP.im, G2:EP.iw, Ka:EP.Kt, Ks:get('Ks'),Jr:get('Jr'),Br:get('Br'),
+    K:get('K'),d:get('d'),V:get('V') };
+}
+
+function steeringFrequency(p,w) {
+  const s = {r:0,i:w};
+  const car = lateralCoefficients(p,p.V);
+  const num = (one,zero) => ({r:zero,i:one*w});
+  const den = {r:car.d0-w*w,i:car.d1*w};
+  const r = cx.div(num(car.r1,car.r0),den);
+  const beta = cx.div(num(car.b1,car.b0),den);
+  const torqueGain = p.Ks*(1+p.eta*p.G1*p.Ka*p.K);
+  const inertia = p.Jr+p.Jm*p.G1**2;
+  const damping = p.Br+p.Bm*p.G1**2;
+  const align = p.d*(-p.k1)/p.G2**2;
+  const steering = cx.add({r:p.Kc+torqueGain-inertia*w*w,i:damping*s.i},
+    cx.sc(cx.sub(cx.sub(cx.n(1),beta),cx.sc(r,p.a/p.V)),align));
+  return { feel:cx.div(cx.n(p.Ks*p.rp),steering), sensitivity:cx.div(cx.sc(r,torqueGain/p.G2),steering) };
+}
+
+function evalC18T2(p,w) {
+  const h = steeringFrequency(p,w).feel;
+  return {mag:20*Math.log10(Math.max(cx.abs(h),1e-15)),phase:cx.arg(h)};
+}
+
+function evalC18T3(p,w) {
+  const h = steeringFrequency(p,w).sensitivity;
+  return {mag:20*Math.log10(Math.max(cx.abs(h),1e-15)),phase:cx.arg(h)};
+}
+
+function steeringPolynomial(p,u) {
+  const c = lateralCoefficients(p,u);
+  const J=p.Jr+p.Jm*p.G1**2, B=p.Br+p.Bm*p.G1**2;
+  const K=p.Kc+p.Ks*(1+p.eta*p.G1*p.Ka*p.K);
+  const T=p.d*(-p.k1)/p.G2**2;
+  return [J,B+J*c.d1,K+B*c.d1+J*c.d0+T,
+    K*c.d1+B*c.d0+T*(c.d1-c.b1-p.a/u*c.r1),
+    K*c.d0+T*(c.d0-c.b0-p.a/u*c.r0)];
+}
+
+function validFrequency(p) {
+  if (![p.Ks,p.Jr,p.V].every(v=>Number.isFinite(v)&&v>0) || ![p.K,p.Br,p.d].every(v=>Number.isFinite(v)&&v>=0)) {
+    setReady('请核对频域页的刚度、惯量、阻尼、助力增益与车速。');
+    return false;
+  }
+  return true;
+}
+
+var SMETA18=[
+  {key:'G1 (im)',defs:[15,25,35]},
+  {key:'Jm',defs:[0.001,0.006,0.06]},
+  {key:'Ks',defs:[50,100,500]},
+  {key:'K',defs:[5,10,15]}
+];
+var C18SUB={t2:0,t3:0};
+var C18CACHE={};
+
+function selC18Sub(task,idx,btn){
+  const sgId=task==='t2'?'c18sg2':'c18sg3';
+  document.getElementById(sgId).querySelectorAll('.c18-var-btn')
+    .forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  C18SUB[task]=idx;
+  const m=SMETA18[idx];
+  document.getElementById('c18vt'+task.slice(1)).textContent='设置 '+m.key+' 的三条曲线取值：';
+  const prefix=task==='t2'?'c18v2_':'c18v3_';
+  document.getElementById(prefix+'1').value=m.defs[0];
+  document.getElementById(prefix+'2').value=m.defs[1];
+  document.getElementById(prefix+'3').value=m.defs[2];
+}
+
+function buildC18Curves(evalFn,sub,vals){
+  const mags=[],phases=[];
+  const gn=id=>parseFloat(document.getElementById(id).value)||0;
+  for(let ci=0;ci<3;ci++){
+    const ms=[],ps=[];
+    const p=getC18p();
+    if(sub===0)p.G1=vals[ci];
+    else if(sub===1)p.Jm=vals[ci];
+    else if(sub===2)p.Ks=vals[ci];
+    else p.K=vals[ci];
+    for(const w of FREQS18){const r=evalFn(p,w);ms.push(r.mag);ps.push(r.phase);}
+    mags.push(ms);phases.push(unwraphase(ps));
+  }
+  return{mags,phases};
+}
+
+// ════════════════════════════════════════════════════════
+//  案例18: 波德图绘制引擎（暗色屏幕 / 白底导出）
+// ════════════════════════════════════════════════════════
+function paintC18Bode(ctx,W,H,data,isLight){
+  const{freqs,mags:MA,phases:PA,labels,title}=data;
+  const BG   =isLight?'#ffffff':'#000000';
+  const PBG  =isLight?'#f4f8fd':'#060e18';
+  const GRID =isLight?'#ccdaec':'#1a2e45';
+  const ZERO =isLight?'#9ab8d8':'#1c3050';
+  const BDR  =isLight?'#3a5878':'#243d5a';
+  const TXT  =isLight?'#304860':'#6090b0';
+  const TBRT =isLight?'#102038':'#8faabb';
+  const CV   =isLight?['#1055c8','#c03800','#006428']:['#00ddff','#ff6a2f','#22cc66'];
+  const LBG  =isLight?'rgba(255,255,255,0.97)':'rgba(0,0,0,0.85)';
+  const LBDR =isLight?'#a8c4e0':'#1c3050';
+  const DASH =[[],[Math.round(W/100),Math.round(W/200)],[Math.round(W/250),Math.round(W/200)]];
+
+  const ML=Math.round(W*0.075),MR=Math.round(W*0.02),PW=W-ML-MR;
+  const titleH=Math.round(H*0.048),topGap=Math.round(H*0.01);
+  const midGap=Math.round(H*0.038),botMargin=Math.round(H*0.07);
+  const panH=Math.floor((H-titleH-topGap-midGap-botMargin)/2);
+  const MT=titleH+topGap,MB=MT+panH,PT=MB+midGap,PB=PT+panH;
+
+  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  const tfs=Math.max(12,Math.round(W/60));
+  ctx.fillStyle=TBRT;ctx.font=`bold ${tfs}px "Microsoft YaHei",sans-serif`;
+  ctx.textAlign='center';ctx.fillText(title,W/2,Math.round(titleH*0.82));
+
+  const LMIN=Math.log10(freqs[0]),LMAX=Math.log10(freqs[freqs.length-1]);
+  const toX=f=>ML+(Math.log10(f)-LMIN)/(LMAX-LMIN)*PW;
+  const fM=MA.flat().filter(v=>isFinite(v)&&v>-290);
+  let mMin=fM.length?Math.floor(Math.min(...fM)/20)*20:-100;
+  let mMax=fM.length?Math.ceil((Math.max(...fM)+10)/10)*10:10;
+  if(mMax-mMin<20)mMax=mMin+40;
+  const toMY=v=>MT+(1-(Math.max(mMin,Math.min(mMax,v))-mMin)/(mMax-mMin))*panH;
+  const fP=PA.flat().filter(v=>isFinite(v));
+  let pMin=fP.length?Math.floor(Math.min(...fP)/45)*45-45:-270;
+  let pMax=fP.length?Math.ceil(Math.max(...fP)/45)*45+45:0;
+  if(pMax-pMin<90)pMax=pMin+180;
+  const toPY=v=>PT+(1-(Math.max(pMin,Math.min(pMax,v))-pMin)/(pMax-pMin))*panH;
+
+  function drawGrid(pT,pB,toY,ticks){
+    ctx.strokeStyle=GRID;ctx.lineWidth=1;
+    for(const t of ticks){const y=toY(t);if(y<pT-2||y>pB+2)continue;
+      ctx.beginPath();ctx.moveTo(ML,y);ctx.lineTo(W-MR,y);ctx.stroke();}
+    for(let dec=-1;dec<=3;dec++)for(let mu=1;mu<=9;mu++){
+      const f=mu*Math.pow(10,dec);
+      if(f<freqs[0]||f>freqs[freqs.length-1])continue;
+      const x=toX(f);ctx.beginPath();ctx.moveTo(x,pT);ctx.lineTo(x,pB);ctx.stroke();}
+    const y0=toY(0);
+    if(y0>=pT&&y0<=pB){ctx.strokeStyle=ZERO;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(ML,y0);ctx.lineTo(W-MR,y0);ctx.stroke();}
+  }
+  const mTicks=[],pTicks=[];
+  for(let v=mMin;v<=mMax;v+=20)mTicks.push(v);
+  for(let v=pMin;v<=pMax;v+=45)pTicks.push(v);
+  if(isLight){ctx.fillStyle=PBG;ctx.fillRect(ML,MT,PW,panH);ctx.fillRect(ML,PT,PW,panH);}
+  drawGrid(MT,MB,toMY,mTicks);drawGrid(PT,PB,toPY,pTicks);
+  ctx.strokeStyle=BDR;ctx.lineWidth=1.5;
+  ctx.strokeRect(ML,MT,PW,panH);ctx.strokeRect(ML,PT,PW,panH);
+
+  const sfs=Math.max(10,Math.round(W/88));
+  ctx.fillStyle=TXT;ctx.textAlign='left';ctx.font=`bold ${sfs}px "Microsoft YaHei",sans-serif`;
+  ctx.fillText('幅频特性 (dB)',ML+Math.round(PW*0.01),MT+sfs+Math.round(panH*0.04));
+  ctx.fillText('相频特性 (°)', ML+Math.round(PW*0.01),PT+sfs+Math.round(panH*0.04));
+
+  const yfs=Math.max(9,Math.round(W/105));
+  ctx.font=`${yfs}px Courier New`;ctx.textAlign='right';ctx.fillStyle=TXT;
+  for(const v of mTicks){const y=toMY(v);if(y<MT-4||y>MB+4)continue;ctx.fillText(v,ML-Math.round(W*0.005),y+Math.round(yfs*0.4));}
+  for(const v of pTicks){const y=toPY(v);if(y<PT-4||y>PB+4)continue;ctx.fillText(v,ML-Math.round(W*0.005),y+Math.round(yfs*0.4));}
+
+  const xfs=Math.max(9,Math.round(W/105));
+  ctx.font=`${xfs}px Courier New`;ctx.textAlign='center';ctx.fillStyle=TXT;
+  for(const f of[0.1,1,10,100,1000])ctx.fillText(f<1?'0.1':String(f),toX(f),PB+xfs+Math.round(H*0.01));
+  const axfs=Math.max(10,Math.round(W/90));
+  ctx.font=`${axfs}px "Microsoft YaHei",sans-serif`;ctx.fillStyle=TBRT;ctx.textAlign='center';
+  ctx.fillText('频率 / (rad/s)',W/2,H-Math.round(H*0.01));
+  const rot=(txt,cx2,cy)=>{ctx.save();ctx.translate(cx2,cy);ctx.rotate(-Math.PI/2);
+    ctx.textAlign='center';ctx.fillStyle=TBRT;ctx.font=`${axfs}px "Microsoft YaHei",sans-serif`;
+    ctx.fillText(txt,0,0);ctx.restore();};
+  rot('幅值/dB',Math.round(W*0.016),MT+panH/2);
+  rot('相位/(°)',Math.round(W*0.016),PT+panH/2);
+
+  ctx.save();
+  for(let ci=0;ci<3;ci++){
+    ctx.strokeStyle=CV[ci];ctx.lineWidth=Math.max(1.5,W/400);ctx.setLineDash(DASH[ci]);
+    ctx.beginPath();let on=false;
+    for(let i=0;i<freqs.length;i++){const x=toX(freqs[i]),v=MA[ci][i];
+      if(!isFinite(v)){on=false;continue;}
+      const y=Math.max(MT,Math.min(MB,toMY(v)));on?ctx.lineTo(x,y):(ctx.moveTo(x,y),on=true);}
+    ctx.stroke();
+    ctx.beginPath();on=false;
+    for(let i=0;i<freqs.length;i++){const x=toX(freqs[i]),v=PA[ci][i];
+      if(!isFinite(v)){on=false;continue;}
+      const y=Math.max(PT,Math.min(PB,toPY(v)));on?ctx.lineTo(x,y):(ctx.moveTo(x,y),on=true);}
+    ctx.stroke();
+  }
+  ctx.restore();ctx.setLineDash([]);
+
+  const lfs=Math.max(9,Math.round(W/98)),ll=Math.round(W*0.045),ih=Math.round(lfs*2.6);
+  const LW=ll+Math.round(W*0.15)+6,LH=labels.length*ih+Math.round(ih*0.5);
+  const LX=W-MR-LW-4,LY=MT+Math.round(panH*0.06);
+  ctx.fillStyle=LBG;ctx.fillRect(LX-4,LY,LW+4,LH);
+  ctx.strokeStyle=LBDR;ctx.lineWidth=1;ctx.strokeRect(LX-4,LY,LW+4,LH);
+  for(let ci=0;ci<labels.length;ci++){
+    const ly=LY+ih*(ci+0.68);
+    ctx.strokeStyle=CV[ci];ctx.lineWidth=Math.max(1.5,W/380);ctx.setLineDash(DASH[ci]);
+    ctx.beginPath();ctx.moveTo(LX,ly);ctx.lineTo(LX+ll,ly);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=CV[ci];ctx.textAlign='left';ctx.font=`bold ${lfs}px Courier New`;
+    ctx.fillText(labels[ci],LX+ll+4,ly+Math.round(lfs*0.4));
+  }
+}
+
+function renderC18Bode(cvId,cwId,data){
+  const cv=document.getElementById(cvId),cw=document.getElementById(cwId);
+  const W=cw.clientWidth,H=cw.clientHeight;
+  if(W<10||H<10)return;
+  const DPR=Math.min(window.devicePixelRatio||1,2.5);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  cv.style.width=W+'px';cv.style.height=H+'px';
+  const ctx=cv.getContext('2d');ctx.scale(DPR,DPR);
+  paintC18Bode(ctx,W,H,data,false);
+}
+
+function dlC18Plot(taskId){
+  const data=C18CACHE[taskId];
+  if(!data){showToast('⚠ 请先点击「计算绘图」再下载');return;}
+  const EW=1600,EH=1200;
+  const oc=document.createElement('canvas');oc.width=EW;oc.height=EH;
+  paintC18Bode(oc.getContext('2d'),EW,EH,data,true);
+  const a=document.createElement('a');
+  a.download='EPS波德图_'+data.title.replace(/\s+/g,'_').replace(/[^\w\u4e00-\u9fa5_]/g,'')+'.png';
+  a.href=oc.toDataURL('image/png');a.click();
+  showToast('✅ 波德图已下载，可直接插入 Word');
+}
+
+// ════════════════════════════════════════════════════════
+//  案例18: 任务运行
+// ════════════════════════════════════════════════════════
+function doC18T2(){
+  if (!epsV6ReadParams() || !validFrequency(getC18p())) return;
+  const sub=C18SUB.t2;
+  const vals=[
+    parseFloat(document.getElementById('c18v2_1').value)||0,
+    parseFloat(document.getElementById('c18v2_2').value)||0,
+    parseFloat(document.getElementById('c18v2_3').value)||0
+  ];
+  setBusy('计算路感波德图...');
+  setTimeout(()=>{
+    const{mags,phases}=buildC18Curves(evalC18T2,sub,vals);
+    const labels=vals.map(v=>SMETA18[sub].key+'='+v);
+    const title='齿条力到手轮转矩 · 路感 E(jω) · '+SMETA18[sub].key;
+    C18CACHE.t2={freqs:FREQS18,mags,phases,labels,title};
+    renderC18Bode('c18cv2','c18cw2',C18CACHE.t2);
+    setReady('路感波德图完成 — 点击下载按钮保存图片');
+  },60);
+}
+
+function doC18T3(){
+  if (!epsV6ReadParams() || !validFrequency(getC18p())) return;
+  const sub=C18SUB.t3;
+  const vals=[
+    parseFloat(document.getElementById('c18v3_1').value)||0,
+    parseFloat(document.getElementById('c18v3_2').value)||0,
+    parseFloat(document.getElementById('c18v3_3').value)||0
+  ];
+  setBusy('计算灵敏度波德图...');
+  setTimeout(()=>{
+    const{mags,phases}=buildC18Curves(evalC18T3,sub,vals);
+    const labels=vals.map(v=>SMETA18[sub].key+'='+v);
+    const title='转向灵敏度 r/θh(jω)  —  '+SMETA18[sub].key+' 变化';
+    C18CACHE.t3={freqs:FREQS18,mags,phases,labels,title};
+    renderC18Bode('c18cv3','c18cw3',C18CACHE.t3);
+    setReady('灵敏度波德图完成 — 点击下载按钮保存图片');
+  },60);
+}
+
+function doC18T4(){
+  if (!epsV6ReadParams()) return;
+  const p=getC18p();
+  const V=parseFloat(document.getElementById('c18t4V').value)||p.V;
+  if (!validFrequency(p) || !(V>0)) return;
+  const [A0,A1,A2,A3,A4]=steeringPolynomial(p,V);
+  const g1=A1*A2-A0*A3,g2=A1*A2*A3-A0*A3*A3-A1*A1*A4;
+  const fmt=v=>{const av=Math.abs(v);return(av>1e7||(av<0.0001&&av>0))?v.toExponential(4):v.toFixed(3);};
+  ['A0','A1','A2','A3','A4'].forEach((k,i)=>
+    document.getElementById('c18r'+k).textContent=fmt([A0,A1,A2,A3,A4][i]));
+  const g1el=document.getElementById('c18rg1'),g2el=document.getElementById('c18rg2');
+  g1el.textContent=fmt(g1)+(g1>0?' > 0  ✓':'  ≤ 0  ✗');
+  g2el.textContent=fmt(g2)+(g2>0?' > 0  ✓':'  ≤ 0  ✗');
+  g1el.className='c18-rv '+(g1>0?'ok':'ng');
+  g2el.className='c18-rv '+(g2>0?'ok':'ng');
+  const ok=[A0,A1,A2,A3,A4,g1,g2].every(x=>Number.isFinite(x)&&x>0);
+  const vrd=document.getElementById('c18rvrd');
+  vrd.textContent=ok?'✓  系统稳定（劳斯判据）':'✗  系统不稳定（劳斯判据）';
+  vrd.className='c18-verdict '+(ok?'stable':'unstable');
+  document.getElementById('c18t4res').style.display='block';
+  setReady(ok?'稳定性分析完成 — 系统稳定':'稳定性分析完成 — 系统不稳定！');
+}
+
+// ════════════════════════════════════════════════════════
+//  案例18: 子标签切换
+// ════════════════════════════════════════════════════════
+function switchC18Tab(id,btn){
+  document.querySelectorAll('.c18-inner-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('c18TabBar').querySelectorAll('.c18-inner-tab')
+    .forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function runTab6(){
+  const active=document.querySelector('.c18-inner-panel.active');
+  if(active?.querySelector('#c18cv3')) doC18T3();
+  else if(active?.querySelector('#c18rvrd')) doC18T4();
+  else doC18T2();
+}
+
+// 窗口resize时重绘案例18波德图
+const _origResize=window.onresize;
+window.addEventListener('resize',()=>{
+  if(C18CACHE.t2)setTimeout(()=>renderC18Bode('c18cv2','c18cw2',C18CACHE.t2),300);
+  if(C18CACHE.t3)setTimeout(()=>renderC18Bode('c18cv3','c18cw3',C18CACHE.t3),300);
+});
+document.addEventListener('keydown', e => {
+if (e.key === 'F12' || 
+(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+(e.ctrlKey && e.key === 'U') ||
+(e.ctrlKey && e.key === 'S')) {
+e.preventDefault();
+return false;
+}
+});
+
+function syncEpsFromMain(){
+  var el;
+  el=document.getElementById('p_iw'); if(el&&P.iw) el.value=P.iw;
+  el=document.getElementById('p_im'); if(el&&P.i_worm) el.value=P.i_worm;
+  el=document.getElementById('p_m'); if(el&&P.ma) el.value=P.ma;
+  setSteeringField('a',P.L_wb/1000*(1-P.af));
+  setSteeringField('b',P.L_wb/1000*P.af);
+  setSteeringField('eta',P.eta_worm);
+  var r=calcAll();
+  el=document.getElementById('p_rp');
+  if(el&&r.d1&&r.d1>0) el.value=(r.d1/2/1000).toFixed(4);
+  epsV6ReadParams();
+}
+
 // ═══════════════════════════════════════════
 //  说明书评阅
 // ═══════════════════════════════════════════
@@ -2131,339 +3461,6 @@ function generateRevReportFile(){
   alert('说明书评阅报告已生成！请将此 TXT 文件提交给教师。');
 }
 
-// ═══════════════════════════════════════════
-//  EPS SIMULATION (embedded)
-// ═══════════════════════════════════════════
-var EPS_I_MAX=30;
-var EPS_P={Js:.01,Bs:.01,Ks:180,iw:23,Jc:.08,Bc:.35,Kc:2.3,rp:.009,im:18,Jm:.0001,Kt:.046,Bm:.0007,Kb:.01,R:.1,L:.001,m:2145,Iz:4050,a:1.288,b:1.512,k1:-35000,k2:-38310};
-var EPS_CC={};
-
-function epsTab(idx){
-  document.querySelectorAll('.eps-tab').forEach(function(t,i){t.classList.toggle('active',i===idx);});
-  document.querySelectorAll('.eps-panel').forEach(function(p,i){p.classList.toggle('active',i===idx);});
-  if(idx===0)setTimeout(syncEpsFromMain,30);
-  if(idx===1)setTimeout(epsRunTab1,80);
-  if(idx===2)setTimeout(epsRunTab2,80);
-  if(idx===3)setTimeout(epsRunTab3,80);
-  if(idx===4)setTimeout(epsRunTab4,80);
-  if(idx===5)setTimeout(epsRunTab5,80);
-}
-
-function epsReadParams(){
-  var keys=['Js','Bs','Ks','iw','Jc','Bc','Kc','rp','im','Jm','Kt','Bm','Kb','R','L','m','Iz','a','b','k1','k2'];
-  keys.forEach(function(k){var el=document.getElementById('e_'+k);if(el){var v=parseFloat(el.value);EPS_P[k]=isNaN(v)?EPS_P[k]:v;}});
-  EPS_P.Jt=EPS_P.Jc+EPS_P.Jm*EPS_P.im*EPS_P.im;
-}
-function epsApply(){epsReadParams();alert('EPS参数已应用，请切换子标签页运行仿真。');}
-
-function syncEpsFromMain(){
-  // Auto-sync shared parameters from main tool P object
-  var el;
-  // iw: 转向器角传动比
-  el=document.getElementById('e_iw'); if(el&&P.iw) el.value=P.iw;
-  // im: 蜗轮蜗杆传动比 (电机减速比)
-  el=document.getElementById('e_im'); if(el&&P.i_worm) el.value=P.i_worm;
-  // m: 整车满载总质量
-  el=document.getElementById('e_m'); if(el&&P.ma) el.value=P.ma;
-  // rp: 小齿轮分度圆半径 = d1/2/1000
-  var r=calcAll();
-  el=document.getElementById('e_rp');
-  if(el&&r.d1&&r.d1>0) el.value=(r.d1/2/1000).toFixed(4);
-  // Update EPS_P object as well
-  epsReadParams();
-}
-
-function epsFuzzyI(t,s){
-  t=Math.abs(t);if(t<.5||s>=120)return 0;t=Math.min(t,8);
-  var kv=Math.exp(-0.020*Math.max(5,s));
-  var shape;if(t<1){shape=0.05*(t-.5)/.5;}else if(t<5){var n=(t-1)/4;shape=0.05+0.95*n*n*(3-2*n);}else shape=1.0;
-  return EPS_I_MAX*kv*shape;
-}
-
-function epsDeriv(x,Td,v_ms,U,mode,It){
-  var ts=x[0],ws=x[1],tc=x[2],wc=x[3],vy=x[4],wz=x[5],I=x[6];
-  var v=Math.max(v_ms,.5),df=tc/EPS_P.iw,Tt=EPS_P.Ks*(ts-tc);
-  var dts=ws,dws=(Td-EPS_P.Bs*ws-Tt)/EPS_P.Js,Ta=mode!=='mechanical'?EPS_P.im*EPS_P.Kt*I:0;
-  var dtc=wc,dwc=(Tt-EPS_P.Bc*wc-EPS_P.Kc*tc+Ta)/EPS_P.Jt;
-  var dvy=((EPS_P.k1+EPS_P.k2)*vy/v+(EPS_P.a*EPS_P.k1-EPS_P.b*EPS_P.k2)*wz/v+EPS_P.k1*df)/EPS_P.m-v*wz;
-  var dwz=((EPS_P.a*EPS_P.k1-EPS_P.b*EPS_P.k2)*vy/v+(EPS_P.a*EPS_P.a*EPS_P.k1+EPS_P.b*EPS_P.b*EPS_P.k2)*wz/v+EPS_P.a*EPS_P.k1*df)/EPS_P.Iz;
-  var dI=0,dei=0;if(mode==='pid'){dI=(U-EPS_P.R*I-EPS_P.Kb*EPS_P.im*wc)/EPS_P.L;dei=It-I;}
-  return[dts,dws,dtc,dwc,dvy,dwz,dI,dei];
-}
-function epsRK4(x,Td,v,U,mode,It,dt){
-  var k1=epsDeriv(x,Td,v,U,mode,It);
-  var x2=x.map(function(v_,i){return v_+.5*dt*k1[i];});
-  var k2=epsDeriv(x2,Td,v,U,mode,It);
-  var x3=x.map(function(v_,i){return v_+.5*dt*k2[i];});
-  var k3=epsDeriv(x3,Td,v,U,mode,It);
-  var x4=x.map(function(v_,i){return v_+dt*k3[i];});
-  var k4=epsDeriv(x4,Td,v,U,mode,It);
-  return x.map(function(v_,i){return v_+(dt/6)*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);});
-}
-function epsSimulate(mode,Td,v_kmh,Kp,Ki,Kd,T,dt){
-  var v_ms=v_kmh/3.6,N=Math.round(T/dt),t=[],wz=[],cur=[];
-  var x=[0,0,0,0,0,0,0,0],pe=0;
-  for(var i=0;i<=N;i++){
-    t.push(i*dt);wz.push(x[5]);cur.push(x[6]);
-    var Tt=EPS_P.Ks*(x[0]-x[2]),It=epsFuzzyI(Math.abs(Tt),v_kmh);
-    var U=0;
-    if(mode==='openloop'){x[6]=It;}
-    else if(mode==='pid'){var e=It-x[6];U=Math.max(-12,Math.min(12,Kp*e+Ki*x[7]+Kd*(e-pe)/dt));pe=e;}
-    x=epsRK4(x,Td,v_ms,U,mode,It,dt);
-  }
-  return{t:t,wz:wz,cur:cur};
-}
-function epsDeriR(x,v_ms,U){
-  var ts=x[0],ws=x[1],tc=x[2],wc=x[3],vy=x[4],wz=x[5],I=x[6];
-  var v=Math.max(v_ms,.5),df=tc/EPS_P.iw,Tt=EPS_P.Ks*(ts-tc);
-  return[ws,(-EPS_P.Bs*ws-Tt)/EPS_P.Js,wc,(Tt-EPS_P.Bc*wc-EPS_P.Kc*tc+EPS_P.im*EPS_P.Kt*I)/EPS_P.Jt,
-    ((EPS_P.k1+EPS_P.k2)*vy/v+(EPS_P.a*EPS_P.k1-EPS_P.b*EPS_P.k2)*wz/v+EPS_P.k1*df)/EPS_P.m-v*wz,
-    ((EPS_P.a*EPS_P.k1-EPS_P.b*EPS_P.k2)*vy/v+(EPS_P.a*EPS_P.a*EPS_P.k1+EPS_P.b*EPS_P.b*EPS_P.k2)*wz/v+EPS_P.a*EPS_P.k1*df)/EPS_P.Iz,
-    (U-EPS_P.R*I-EPS_P.Kb*EPS_P.im*wc)/EPS_P.L,0];
-}
-function epsRK4R(x,vm,U,dt){
-  var k1=epsDeriR(x,vm,U);var x2=x.map(function(v_,i){return v_+.5*dt*k1[i];});
-  var k2=epsDeriR(x2,vm,U);var x3=x.map(function(v_,i){return v_+.5*dt*k2[i];});
-  var k3=epsDeriR(x3,vm,U);var x4=x.map(function(v_,i){return v_+dt*k3[i];});
-  var k4=epsDeriR(x4,vm,U);
-  return x.map(function(v_,i){return v_+(dt/6)*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);});
-}
-function epsSimRet(withEPS,th0,vk,Kpr,Kdr,T,dt){
-  var vm=vk/3.6,N=Math.round(T/dt),t=[],ang=[];
-  var x=[th0,0,th0,0,0,0,0,0];
-  for(var i=0;i<=N;i++){
-    t.push(i*dt);ang.push(x[0]*180/Math.PI);
-    var U=withEPS?Math.max(-12,Math.min(12,-Kpr*x[2]-Kdr*x[3])):0;
-    x=epsRK4R(x,vm,U,dt);
-  }
-  return{t:t,ang:ang};
-}
-
-function epsSettleTime(t,d,b){var ss=d[d.length-1];if(Math.abs(ss)<1e-6)return null;var bnd=Math.abs(ss)*b;for(var i=d.length-1;i>=0;i--)if(Math.abs(d[i]-ss)>bnd)return t[Math.min(i+1,t.length-1)];return t[0];}
-function epsOvershoot(d){var ss=d[d.length-1];if(Math.abs(ss)<1e-6)return 0;var pk=ss;for(var i=0;i<d.length;i++)if(Math.abs(d[i])>Math.abs(pk))pk=d[i];return Math.abs((pk-ss)/ss)*100;}
-function epsRetTime(t,a,thr){for(var i=0;i<a.length;i++)if(Math.abs(a[i])<thr)return t[i];return t[t.length-1];}
-
-// EPS Chart Engine (simplified, light-theme for white-bg export)
-var EPS_PAL=['#0077cc','#ff6a2f','#22aa00','#cc8800','#cc0066','#7733cc','#009966','#bb6600'];
-var EPS_PAL_DARK=['#00ddff','#ff6a2f','#55ff33','#ffc107','#ff6090','#c084fc','#34d399','#fbbf24'];
-
-function epsDrawChart(canvasId,datasets,opts,legendItems,title){
-  var canvas=document.getElementById(canvasId);if(!canvas)return;
-  EPS_CC[canvasId]={datasets:datasets.map(function(d){return Object.assign({},d);}),opts:Object.assign({},opts),legendItems:legendItems,title:title};
-  var dpr=window.devicePixelRatio||1;
-  var w=canvas.parentElement.clientWidth-28||400;
-  var h=Math.max(200,Math.min(300,Math.round(w*.58)));
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  canvas.style.width=w+'px';canvas.style.height=h+'px';
-  var ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
-  epsRenderChart(ctx,w,h,datasets,opts,false,legendItems,title);
-}
-
-function epsRenderChart(ctx,W,H,datasets,opts,light,legendItems,title){
-  var hasTitle=title&&title.length;var titleH=hasTitle?38:0;
-  var hasLegend=legendItems&&legendItems.length;var legendH=hasLegend?Math.ceil(legendItems.length/4)*30+12:0;
-  var pad={l:68,r:18,t:14,b:50};
-  var chartH=H-titleH-legendH-pad.t-pad.b;var chartW=W-pad.l-pad.r;
-  var chartTop=titleH+pad.t;
-  ctx.fillStyle=light?'#fff':'#060e18';ctx.fillRect(0,0,W,H);
-  if(hasTitle){ctx.fillStyle=light?'#111':'#eaf4ff';ctx.font='bold '+(light?20:16)+'px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText(title,W/2,titleH-6);}
-  var xMn=Infinity,xMx=-Infinity,yMn=Infinity,yMx=-Infinity;
-  datasets.forEach(function(ds){if(!ds.x||!ds.y)return;ds.x.forEach(function(v){if(isFinite(v)){xMn=Math.min(xMn,v);xMx=Math.max(xMx,v);}});ds.y.forEach(function(v){if(isFinite(v)){yMn=Math.min(yMn,v);yMx=Math.max(yMx,v);}});});
-  if(!isFinite(xMn)){xMn=0;xMx=1;}if(!isFinite(yMn)){yMn=0;yMx=1;}
-  if(opts.yMin!==undefined)yMn=opts.yMin;if(opts.yMax!==undefined)yMx=opts.yMax;
-  if(opts.xMin!==undefined)xMn=opts.xMin;if(opts.xMax!==undefined)xMx=opts.xMax;
-  var xR=xMx-xMn||1,yR=yMx-yMn||1;
-  var xL=xMn,xRR=xMx+xR*.02,yB=yMn-yR*.06,yT=yMx+yR*.1;
-  var toX=function(v){return pad.l+(v-xL)/(xRR-xL)*chartW;};
-  var toY=function(v){return chartTop+chartH-(v-yB)/(yT-yB)*chartH;};
-  ctx.fillStyle=light?'#f4f7fb':'#060e18';ctx.fillRect(pad.l,chartTop,chartW,chartH);
-  ctx.strokeStyle=light?'#ccddee':'#1a2e45';ctx.lineWidth=1;
-  for(var i=0;i<=6;i++){var x=pad.l+i*chartW/6;ctx.beginPath();ctx.moveTo(x,chartTop);ctx.lineTo(x,chartTop+chartH);ctx.stroke();}
-  for(var j=0;j<=5;j++){var y=chartTop+j*chartH/5;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+chartW,y);ctx.stroke();}
-  ctx.strokeStyle=light?'#888':'#243d5a';ctx.lineWidth=1.5;ctx.strokeRect(pad.l,chartTop,chartW,chartH);
-  ctx.fillStyle=light?'#334455':'#7aabcc';ctx.font='bold 12px monospace';ctx.textAlign='center';
-  for(var ki=0;ki<=6;ki++){var val=xL+ki*(xRR-xL)/6;ctx.fillText(val.toFixed(val>=100?0:1),pad.l+ki*chartW/6,chartTop+chartH+20);}
-  ctx.textAlign='right';
-  for(var li=0;li<=5;li++){var val2=yB+(5-li)*(yT-yB)/5;ctx.fillText(val2.toFixed(Math.abs(val2)>=10?2:3),pad.l-5,chartTop+li*chartH/5+4);}
-  ctx.fillStyle=light?'#445566':'#6090b0';ctx.font=(light?13:11)+'px "Microsoft YaHei",sans-serif';
-  ctx.textAlign='center';ctx.fillText(opts.xLabel||'',pad.l+chartW/2,chartTop+chartH+42);
-  ctx.save();ctx.translate(14,chartTop+chartH/2);ctx.rotate(-Math.PI/2);ctx.fillText(opts.yLabel||'',0,0);ctx.restore();
-  datasets.forEach(function(ds,di){
-    if(!ds.x||!ds.y||!ds.x.length)return;
-    ctx.save();
-    var c=light?(ds.screenColor==='#cccccc'?'#555':ds.screenColor||'#000'):ds.screenColor||'#fff';
-    ctx.strokeStyle=c;ctx.lineWidth=ds.lw||2.5;
-    if(ds.dash)ctx.setLineDash(ds.dash);
-    ctx.beginPath();
-    var step=Math.max(1,Math.floor(ds.x.length/(chartW*2))),first=true;
-    for(var di2=0;di2<ds.x.length;di2+=step){var px=toX(ds.x[di2]),py=toY(ds.y[di2]);if(first){ctx.moveTo(px,py);first=false;}else ctx.lineTo(px,py);}
-    ctx.stroke();ctx.setLineDash([]);ctx.restore();
-  });
-  if(hasLegend){
-    var ly=H-legendH+12;var itemW=Math.min(200,W/Math.min(legendItems.length,4));
-    ctx.font='bold '+(light?13:11)+'px "Microsoft YaHei",sans-serif';
-    legendItems.forEach(function(item,i){
-      var col=i%4,row=Math.floor(i/4);var lx=pad.l+col*itemW;var lly=ly+row*26;
-      var c=light?(item.screenColor==='#cccccc'?'#555':item.screenColor):item.screenColor;
-      ctx.fillStyle=c;ctx.fillRect(lx,lly-7,24,4);
-      ctx.fillStyle=light?'#333':'#aaccee';ctx.textAlign='left';ctx.fillText(item.label,lx+30,lly-2);
-    });
-  }
-}
-
-function epsDlChart(id,filename){
-  var c=EPS_CC[id];if(!c){alert('请先运行仿真生成图表');return;}
-  var W=1600,H=1000;var oc=document.createElement('canvas');oc.width=W;oc.height=H;
-  var ctx=oc.getContext('2d');
-  epsRenderChart(ctx,W,H,c.datasets,c.opts,true,c.legendItems,c.title||filename);
-  var a=document.createElement('a');a.download=filename+'.png';a.href=oc.toDataURL('image/png');a.click();
-}
-
-function epsDrawHeatmap(canvasId){
-  var canvas=document.getElementById(canvasId);if(!canvas)return;
-  EPS_CC[canvasId]={type:'heatmap'};
-  var dpr=window.devicePixelRatio||1;var w=canvas.parentElement.clientWidth-28||400;var h=Math.max(200,260);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';
-  var ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);epsHeatmapCore(ctx,w,h,false);
-}
-function epsHeatmapCore(ctx,W,H,light){
-  var pad={l:56,r:76,t:light?44:12,b:48};var pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
-  ctx.fillStyle=light?'#fff':'#060e18';ctx.fillRect(0,0,W,H);
-  if(light){ctx.fillStyle='#111';ctx.font='bold 18px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('助力电流热力图（转矩×车速）',W/2,28);}
-  for(var ix=0;ix<100;ix++)for(var iy=0;iy<80;iy++){
-    var tv=ix/100*8,sv=iy/80*120,val=epsFuzzyI(tv,sv)/EPS_I_MAX;
-    var rr=Math.round(val<.5?0:(val-.5)*2*200),g=Math.round(val<.5?val*2*160:(1-(val-.5)*2)*160),b=Math.round(val<.5?140+val*2*80:(1-(val-.5)*2)*100);
-    ctx.fillStyle='rgb('+rr+','+g+','+b+')';ctx.fillRect(pad.l+ix*pw/100,pad.t+(79-iy)*ph/80,pw/100+1,ph/80+1);
-  }
-  ctx.strokeStyle=light?'#888':'#243d5a';ctx.lineWidth=1.5;ctx.strokeRect(pad.l,pad.t,pw,ph);
-  ctx.fillStyle=light?'#334':'#7aabcc';ctx.font='bold 12px monospace';ctx.textAlign='center';
-  for(var xi=0;xi<=5;xi++)ctx.fillText((xi*1.6).toFixed(1),pad.l+xi*pw/5,pad.t+ph+18);
-  ctx.fillStyle=light?'#445566':'#6090b0';ctx.font='12px "Microsoft YaHei",sans-serif';ctx.fillText('转矩 (N·m)',pad.l+pw/2,H-4);
-  ctx.textAlign='right';ctx.fillStyle=light?'#334':'#7aabcc';ctx.font='bold 12px monospace';
-  for(var yi=0;yi<=4;yi++)ctx.fillText(yi*30,pad.l-4,pad.t+(4-yi)*ph/4+4);
-  ctx.save();ctx.translate(13,pad.t+ph/2);ctx.rotate(-Math.PI/2);ctx.fillStyle=light?'#445':'#6090b0';ctx.font='12px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('车速 (km/h)',0,0);ctx.restore();
-  for(var ci=0;ci<ph;ci++){var v=1-ci/ph,rr2=Math.round(v<.5?0:(v-.5)*2*200),g2=Math.round(v<.5?v*2*160:(1-(v-.5)*2)*160),b2=Math.round(v<.5?140+v*2*80:(1-(v-.5)*2)*100);ctx.fillStyle='rgb('+rr2+','+g2+','+b2+')';ctx.fillRect(pad.l+pw+8,pad.t+ci,16,2);}
-  ctx.fillStyle=light?'#333':'#7aabcc';ctx.font='11px monospace';ctx.textAlign='left';ctx.fillText('30A',pad.l+pw+28,pad.t+8);ctx.fillText('15A',pad.l+pw+28,pad.t+ph/2+4);ctx.fillText('0A',pad.l+pw+28,pad.t+ph+4);
-}
-function epsDlHeatmap(id,filename){
-  var W=1600,H=1000;var oc=document.createElement('canvas');oc.width=W;oc.height=H;
-  epsHeatmapCore(oc.getContext('2d'),W,H,true);
-  var a=document.createElement('a');a.download=filename+'.png';a.href=oc.toDataURL('image/png');a.click();
-}
-
-// EPS Tab runners
-function epsRunTab1(){
-  epsReadParams();
-  var tMin=parseFloat(document.getElementById('e_t1_tmin').value)||0;
-  var tMax=parseFloat(document.getElementById('e_t1_tmax').value)||8;
-  var speeds=document.getElementById('e_t1_speeds').value.split(',').map(function(s){return parseFloat(s.trim());}).filter(function(x){return !isNaN(x);});
-  var N=200,torqs=Array.from({length:N},function(_,i){return tMin+i*(tMax-tMin)/(N-1);});
-  var ds=speeds.map(function(v,idx){return{x:torqs,y:torqs.map(function(t){return epsFuzzyI(t,v);}),screenColor:EPS_PAL_DARK[idx%8],lw:3};});
-  var leg=speeds.map(function(v,i){return{screenColor:EPS_PAL_DARK[i%8],label:v+' km/h'};});
-  epsDrawChart('ecanvas1a',ds,{xLabel:'方向盘转矩 (N·m)',yLabel:'电流 I (A)',xMin:tMin,xMax:tMax,yMin:0,yMax:28},leg,'助力特性曲线（电流 vs 转矩）');
-  epsDrawHeatmap('ecanvas1b');
-}
-function epsRunTab2(){
-  epsReadParams();
-  var v=parseFloat(document.getElementById('e_t2_v').value)||35;
-  var Td=parseFloat(document.getElementById('e_t2_Td').value)||3;
-  var Kp=parseFloat(document.getElementById('e_t2_Kp').value)||2;
-  var Ki=parseFloat(document.getElementById('e_t2_Ki').value)||1.5;
-  var Kd=parseFloat(document.getElementById('e_t2_Kd').value)||0;
-  var T=parseFloat(document.getElementById('e_t2_T').value)||8;
-  setTimeout(function(){
-    var dt=.001,step=5;
-    var mR=epsSimulate('mechanical',Td,v,0,0,0,T,dt);
-    var oR=epsSimulate('openloop',Td,v,0,0,0,T,dt);
-    var pR=epsSimulate('pid',Td,v,Kp,Ki,Kd,T,dt);
-    var mkds=function(r,fn,c,dash){return{x:r.t.filter(function(_,i){return i%step===0;}),y:r[fn].filter(function(_,i){return i%step===0;}),screenColor:c,lw:2.5,dash:dash};};
-    var leg=[{screenColor:'#cccccc',label:'机械式'},{screenColor:'#ff6a2f',label:'EPS开环'},{screenColor:'#00ddff',label:'PID-EPS'}];
-    epsDrawChart('ecanvas2a',[mkds(mR,'wz','#cccccc',[5,4]),mkds(oR,'wz','#ff6a2f'),mkds(pR,'wz','#00ddff')],{xLabel:'时间 (s)',yLabel:'ωz (rad/s)',xMin:0,xMax:T},leg,'横摆角速度响应曲线对比（v='+v+'km/h, Td='+Td+'N·m）');
-    epsDrawChart('ecanvas2b',[mkds(oR,'cur','#ff6a2f'),mkds(pR,'cur','#00ddff')],{xLabel:'时间 (s)',yLabel:'I (A)',xMin:0,xMax:T,yMin:0},[{screenColor:'#ff6a2f',label:'EPS开环'},{screenColor:'#00ddff',label:'PID-EPS'}],'电机助力电流响应');
-    var f=function(x,T){return x!=null?x.toFixed(2)+'s':'>'+T+'s';};
-    document.getElementById('er2_mt').textContent=f(epsSettleTime(mR.t,mR.wz,.02),T);
-    document.getElementById('er2_mo').textContent=epsOvershoot(mR.wz).toFixed(1)+'%';
-    document.getElementById('er2_pt').textContent=f(epsSettleTime(pR.t,pR.wz,.02),T);
-    document.getElementById('er2_po').textContent=epsOvershoot(pR.wz).toFixed(1)+'%';
-  },60);
-}
-function epsRunTab3(){
-  epsReadParams();
-  var v=parseFloat(document.getElementById('e_t3_v').value)||35;
-  var Td=parseFloat(document.getElementById('e_t3_Td').value)||3;
-  var T=parseFloat(document.getElementById('e_t3_T').value)||8;
-  var kpL=document.getElementById('e_t3_kplist').value.split(',').map(function(s){return parseFloat(s.trim());}).filter(function(x){return !isNaN(x);});
-  var kiL=document.getElementById('e_t3_kilist').value.split(',').map(function(s){return parseFloat(s.trim());}).filter(function(x){return !isNaN(x);});
-  setTimeout(function(){
-    var dt=.002,step=3;
-    var dsKp=kpL.map(function(kp,idx){var r=epsSimulate('pid',Td,v,kp,0,0,T,dt);return{x:r.t.filter(function(_,i){return i%step===0;}),y:r.wz.filter(function(_,i){return i%step===0;}),screenColor:EPS_PAL_DARK[idx%8],lw:2.5};});
-    var dsKi=kiL.map(function(ki,idx){var r=epsSimulate('pid',Td,v,2,ki,0,T,dt);return{x:r.t.filter(function(_,i){return i%step===0;}),y:r.wz.filter(function(_,i){return i%step===0;}),screenColor:EPS_PAL_DARK[idx%8],lw:2.5};});
-    var legKp=kpL.map(function(kp,i){return{screenColor:EPS_PAL_DARK[i%8],label:'Kp='+kp};});
-    var legKi=kiL.map(function(ki,i){return{screenColor:EPS_PAL_DARK[i%8],label:'Ki='+ki};});
-    epsDrawChart('ecanvas3a',dsKp,{xLabel:'时间 (s)',yLabel:'ωz (rad/s)',xMin:0,xMax:T},legKp,'Kp对横摆角速度的影响（Ki=Kd=0）');
-    epsDrawChart('ecanvas3b',dsKi,{xLabel:'时间 (s)',yLabel:'ωz (rad/s)',xMin:0,xMax:T},legKi,'Ki对横摆角速度的影响（Kp=2,Kd=0）');
-  },60);
-}
-function epsRunTab4(){
-  epsReadParams();
-  var v=parseFloat(document.getElementById('e_t4_v').value)||30;
-  var th0=parseFloat(document.getElementById('e_t4_th0').value)*Math.PI/180;
-  var Kpr=parseFloat(document.getElementById('e_t4_Kpr').value)||5;
-  var Kdr=parseFloat(document.getElementById('e_t4_Kdr').value)||0;
-  var T=parseFloat(document.getElementById('e_t4_T').value)||5;
-  var kprL=document.getElementById('e_t4_kprlist').value.split(',').map(function(s){return parseFloat(s.trim());}).filter(function(x){return !isNaN(x);});
-  setTimeout(function(){
-    var dt=.001,step=3;
-    var mR=epsSimRet(false,th0,v,0,0,T,dt);
-    var eR=epsSimRet(true,th0,v,Kpr,Kdr,T,dt);
-    var th0d=Math.round(parseFloat(document.getElementById('e_t4_th0').value));
-    var leg=[{screenColor:'#cccccc',label:'机械式回正'},{screenColor:'#00ddff',label:'EPS回正 Kp_r='+Kpr}];
-    epsDrawChart('ecanvas4a',[
-      {x:mR.t.filter(function(_,i){return i%step===0;}),y:mR.ang.filter(function(_,i){return i%step===0;}),screenColor:'#cccccc',lw:2,dash:[5,4]},
-      {x:eR.t.filter(function(_,i){return i%step===0;}),y:eR.ang.filter(function(_,i){return i%step===0;}),screenColor:'#00ddff',lw:2.5}
-    ],{xLabel:'时间 (s)',yLabel:'θs (°)',xMin:0,xMax:T},leg,'方向盘回正曲线（θ₀='+th0d+'°, v='+v+'km/h）');
-    var dsKpr=kprL.map(function(kp,idx){var r2=epsSimRet(true,th0,v,kp,Kdr,T,dt);return{x:r2.t.filter(function(_,i){return i%step===0;}),y:r2.ang.filter(function(_,i){return i%step===0;}),screenColor:EPS_PAL_DARK[idx%8],lw:2.5};});
-    var legKpr=kprL.map(function(kp,i){return{screenColor:EPS_PAL_DARK[i%8],label:'Kp_r='+kp};});
-    epsDrawChart('ecanvas4b',dsKpr,{xLabel:'时间 (s)',yLabel:'θs (°)',xMin:0,xMax:T},legKpr,'不同Kp_r对回正的影响');
-    var retT=epsRetTime;
-    document.getElementById('er4_mt').textContent=(function(){var t=retT(mR.t,mR.ang,5);return t>=T?'>'+T+'s':t.toFixed(2)+'s';})();
-    document.getElementById('er4_et').textContent=retT(eR.t,eR.ang,5).toFixed(2)+'s';
-  },60);
-}
-function epsRunTab5(){
-  epsReadParams();
-  var speedsEl=document.getElementById('e_t1_speeds');
-  var speeds=speedsEl?speedsEl.value.split(',').map(function(s){return parseFloat(s.trim());}).filter(function(x){return !isNaN(x)&&x>0;}):[10,35,60,100];
-  var t5Speed=speeds[0]||10;
-  var row=document.getElementById('e_t5_btn_row');
-  row.innerHTML=speeds.map(function(v){return '<button class="btn '+(v===t5Speed?'btn-primary':'btn-ghost')+'" style="width:auto;padding:8px 16px;margin-top:0;" onclick="epsT5SetSpeed('+v+')" data-epsv="'+v+'">'+v+' km/h</button>';}).join('');
-  epsT5Draw(t5Speed);
-}
-function epsT5SetSpeed(v){
-  document.querySelectorAll('#e_t5_btn_row button').forEach(function(b){
-    var bv=parseFloat(b.dataset.epsv);b.className='btn '+(bv===v?'btn-primary':'btn-ghost');b.style.width='auto';b.style.padding='8px 16px';b.style.marginTop='0';
-  });
-  epsT5Draw(v);
-}
-function epsT5Draw(v){
-  var N=200,torqs=Array.from({length:N},function(_,i){return i*8/(N-1);});
-  var REAL_IMAX=60;
-  var realI=function(t,s){t=Math.abs(t);if(t<1)return 0;if(t>=5)return REAL_IMAX*(0.95*Math.exp(-0.016*s)+0.05);var n=(t-1)/4;return REAL_IMAX*(0.95*Math.exp(-0.016*s)+0.05)*n*n*(3-2*n);};
-  var simDs={x:torqs,y:torqs.map(function(t){return epsFuzzyI(t,v);}),screenColor:'#00ddff',lw:3};
-  var realDs={x:torqs,y:torqs.map(function(t){return realI(t,v);}),screenColor:'#ff6a2f',lw:3,dash:[8,4]};
-  var yMax=Math.ceil(Math.max.apply(null,realDs.y)/5)*5+5;
-  epsDrawChart('ecanvas5a',[simDs,realDs],{xLabel:'方向盘转矩 (N·m)',yLabel:'电流 I (A)',xMin:0,xMax:8,yMin:0,yMax:yMax},
-    [{screenColor:'#00ddff',label:'仿真 '+v+'km/h'},{screenColor:'#ff6a2f',label:'实车参考 '+v+'km/h'}],'助力电流对比（'+v+' km/h）');
-  document.getElementById('e_t5_heading').textContent='助力电流对比（'+v+' km/h）';
-  var smax=epsFuzzyI(8,v),rmax=realI(8,v);
-  document.getElementById('er5_smax').textContent=smax.toFixed(1)+' A';
-  document.getElementById('er5_rmax').textContent=rmax.toFixed(1)+' A';
-  var speeds2=Array.from({length:120},function(_,i){return i+1;});
-  var diffDs={x:speeds2,y:speeds2.map(function(s){return Math.max(0,realI(5,s)-epsFuzzyI(5,s));}),screenColor:'#ffc107',lw:2.5};
-  epsDrawChart('ecanvas5b',[diffDs],{xLabel:'车速 (km/h)',yLabel:'电流差值 (A)',xMin:0,xMax:120,yMin:0},
-    [{screenColor:'#ffc107',label:'差值 ΔI'}],'全车速域电流差值（T=5 N·m处）');
-}
-
 // Init
 window.addEventListener('load', function(){
   document.getElementById('loginOverlay').style.display='flex';
@@ -2471,28 +3468,77 @@ window.addEventListener('load', function(){
   document.getElementById('stuId').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
   document.getElementById('teacherPwd').addEventListener('keydown',function(e){if(e.key==='Enter')doTeacherLogin();});
 });
-document.addEventListener('contextmenu', e => e.preventDefault());
-document.addEventListener('keydown', e => {
-if (e.key === 'F12' || 
-(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
-(e.ctrlKey && e.key === 'U') ||
-(e.ctrlKey && e.key === 'S')) {
-e.preventDefault();
-return false;
-}
-});
+
 </script>
 <script>
-  document.addEventListener('contextmenu', e => e.preventDefault());
-  document.addEventListener('keydown', e => {
-    if (e.key === 'F12' || 
-        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
-        (e.ctrlKey && e.key === 'U') ||
-        (e.ctrlKey && e.key === 'S')) {
-      e.preventDefault();
-      return false;
+function loadChapter1Steering() {
+  const base = { ma:3500,af:.34,Dsw:420,L_wb:2800,B_track:1460 };
+  const newVehicle = Math.abs(P.ma-base.ma)>1 || Math.abs(P.af-base.af)>0.005 || Math.abs(P.L_wb-base.L_wb)>10;
+  // 17.82 uses the distance to the midpoint of the rear axle and the kingpin spacing.
+  const offset = Number.isFinite(P.a_off) ? P.a_off : 60;
+  base.Rmin = Math.round(base.L_wb/Math.tan(35*Math.PI/180) + (base.B_track-2*offset)/2);
+  for (const [key,v] of Object.entries(base)) {
+    P[key] = v;
+    document.getElementById('s_'+key).value = v;
+    document.getElementById('v_'+key).textContent = v.toFixed(FMT[key]||0);
+  }
+  if (newVehicle) for (const key of ['Iz','k1','k2']) setSteeringField(key,NaN);
+  compute();
+}
+
+function fillEmbeddedTruck() {
+  if (Math.abs(P.ma-3500)>1 || Math.abs(P.af-.34)>0.005 || Math.abs(P.L_wb-2800)>10) {
+    setReady('请先填写第1章轻卡的整车参数，或按自己的车辆资料填写 EPS 字段。');
+    return;
+  }
+  const teaching = { Iz:6200,k1:-90000,k2:-195000,Kt:.046,Kb:.046,R:.1,L:.001,Imax:40,Us:12,Kc:10,trail:.04 };
+  for (const [key,value] of Object.entries(teaching)) setSteeringField(key,value);
+  syncEpsFromMain();
+  epsV6Apply();
+}
+
+function exportSteeringDesign() {
+  const status = document.getElementById('steeringExportStatus');
+  const r = calcAll();
+  const positive = v => Number.isFinite(v) && v > 0;
+  const fraction = v => positive(v) && v <= 1;
+  if (![P.ma,P.L_wb,P.B_track,P.iw,P.i_worm,P.Dsw,r.d1,r.rack_stroke,r.Mr].every(positive)
+      || !(P.af > 0 && P.af < 1) || !fraction(P.eta_p) || !fraction(P.eta_worm)
+      || !Number.isFinite(r.T_sw_EPS) || r.T_sw_EPS < 0 || r.K <= 0 || P.Rmin <= r.K/2) {
+    status.textContent = '请核对第①、②、⑥步的整车、齿轮齿条和助力参数后再导出。';
+    return;
+  }
+  const data = { format:'steering-design-17.82-v1',
+    vehicle:{massKg:P.ma, wheelbaseM:P.L_wb/1000,frontTrackM:P.B_track/1000,frontShare:P.af,gravity:9.8},
+    steering:{ ratio:P.iw, pinionRadiusM:r.d1/2000, rackTravelM:r.rack_stroke/1000,
+      wheelDiameterM:P.Dsw/1000, gearEfficiency:P.eta_p, assistRatio:P.i_worm, assistEfficiency:P.eta_worm,
+      staticResistanceNm:r.Mr/1000, handTargetNm:r.T_sw_EPS/1000 }
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '17.82_转向器设计_仿真参数.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent = `已导出 ${P.ma} kg、轴距 ${P.L_wb} mm、转向系总角传动比 ${P.iw}、小齿轮半径 ${(r.d1/2).toFixed(3)} mm。可在 17.84 和 17.85 导入。`;
+}
+</script>
+<script>
+/* 防右键与查看源代码快捷键 */
+(function(){
+  document.addEventListener('contextmenu',function(e){e.preventDefault();});
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(e.key==='F12'||
+       (e.ctrlKey&&k==='u')||
+       (e.ctrlKey&&k==='s')||
+       (e.ctrlKey&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))||
+       (e.metaKey&&e.altKey&&(k==='i'||k==='j'||k==='c'||k==='u'))||
+       (e.metaKey&&k==='u')||(e.metaKey&&k==='s')){
+      e.preventDefault();e.stopPropagation();return false;
     }
-  });
+  },true);
+})();
 </script>
 </body>
 </html>
